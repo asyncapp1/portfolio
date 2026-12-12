@@ -1,27 +1,59 @@
 import { createGlobalStyle } from 'styled-components';
-import { colors, fontSizes } from './theme';
+import { colors, fonts, media } from './theme';
 
 const GlobalStyles = createGlobalStyle`
-  * {
+  /* Warm ink and paper, with the brick red from the illustrations as the one accent. */
+  :root, [data-theme='dark'] {
+    --bg: #12110f;
+    --surface: #1b1a17;
+    --surface-hover: #23211d;
+    --border: #2e2b26;
+    --text: #efe9df;
+    --muted: #a8a093;
+    --subtle: #7a7368;
+    --accent: #e8684f;
+    --accent-soft: rgba(232, 104, 79, 0.12);
+    --on-accent: #1a0d09;
+    --success: #7fc28a;
+    color-scheme: dark;
+  }
+
+  [data-theme='light'] {
+    --bg: #f6f1e8;
+    --surface: #fffdf8;
+    --surface-hover: #f1ebe0;
+    --border: #e2d9ca;
+    --text: #1d1b18;
+    --muted: #5e574d;
+    --subtle: #8a8174;
+    --accent: #b8402b;
+    --accent-soft: rgba(184, 64, 43, 0.09);
+    --on-accent: #fffaf3;
+    --success: #2f7d43;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
 
-  html, body {
-    height: 100%;
-    width: 100%;
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-      Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  html {
     scroll-behavior: smooth;
-    background-color: ${colors.background};
-    color: ${colors.dark};
-    font-size: ${fontSizes.md};
-    line-height: 1.6;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
+    font-family: ${fonts.body};
+    font-size: 16px;
+    line-height: 1.65;
+    background: ${colors.bg};
+    color: ${colors.text};
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   #root {
@@ -30,67 +62,26 @@ const GlobalStyles = createGlobalStyle`
     flex-direction: column;
   }
 
+  main { flex: 1; }
+
   a {
+    color: inherit;
     text-decoration: none;
-    color: ${colors.primary};
-    transition: color 0.2s ease-in-out;
-    
-    &:hover {
-      color: ${colors.secondary};
-    }
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
-    margin-bottom: 1rem;
+  h1, h2, h3, h4 {
     font-weight: 600;
-    line-height: 1.2;
-    color: ${colors.white};
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 
-  h1 {
-    font-size: ${fontSizes.heading};
-  }
+  ul, ol { list-style: none; }
 
-  h2 {
-    font-size: ${fontSizes.subheading};
-  }
+  img { max-width: 100%; display: block; }
 
-  h3 {
-    font-size: ${fontSizes.xxl};
-  }
-
-  h4 {
-    font-size: ${fontSizes.xl};
-  }
-
-  h5 {
-    font-size: ${fontSizes.lg};
-  }
-
-  h6 {
-    font-size: ${fontSizes.md};
-  }
-
-  p {
-    margin-bottom: 1rem;
-    color: ${colors.dark};
-  }
-
-  ul, ol {
-    margin-bottom: 1rem;
-    padding-left: 1.5rem;
-    color: ${colors.dark};
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  button, input, textarea, select {
-    font-family: inherit;
-    font-size: inherit;
+  button, input, textarea {
+    font: inherit;
+    color: inherit;
   }
 
   button {
@@ -99,27 +90,28 @@ const GlobalStyles = createGlobalStyle`
     background: none;
   }
 
-  section {
-    padding: 4rem 0;
-    background-color: ${colors.background};
+  ::selection {
+    background: ${colors.accent};
+    color: ${colors.onAccent};
   }
 
-  .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+  :focus-visible {
+    outline: 2px solid ${colors.accent};
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  @media (max-width: 768px) {
-    html, body {
-      font-size: 14px;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
     }
-    
-    section {
-      padding: 3rem 0;
-    }
+  }
+
+  ${media.md} {
+    body { font-size: 15px; }
   }
 `;
 
-export default GlobalStyles; 
+export default GlobalStyles;

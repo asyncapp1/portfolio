@@ -1,45 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <!-- Favicon links -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navneet Prajapati · Full Stack Developer (Flutter &amp; Go)</title>
+    <meta
+      name="description"
+      content="Navneet Prajapati is a Full Stack Developer in Gurugram building cross-platform Flutter apps and Go / Node.js backends. Projects, experience and contact."
+    />
+    <meta name="author" content="Navneet Prajapati" />
+    <link rel="canonical" href="https://navneet.asyncapps.com/" />
+    <meta name="theme-color" content="#12110f" />
+
+    <!-- Social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://navneet.asyncapps.com/" />
+    <meta property="og:title" content="Navneet Prajapati · Full Stack Developer" />
+    <meta property="og:description" content="Cross-platform Flutter apps and the Go / Node.js backends behind them." />
+    <meta property="og:image" content="https://navneet.asyncapps.com/logo512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Navneet Prajapati · Full Stack Developer" />
+    <meta name="twitter:description" content="Cross-platform Flutter apps and the Go / Node.js backends behind them." />
+    <meta name="twitter:image" content="https://navneet.asyncapps.com/logo512.png" />
+
+    <!-- Icons -->
     <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Navneet Prajapati Portfolio" />
+    <meta name="apple-mobile-web-app-title" content="Navneet" />
     <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0E5484" />
-    <meta
-      name="description"
-      content="Navneet Prajapati - Full Stack Developer specializing in Flutter, Node.js, and AWS technologies"
+
+    <!-- Set the saved theme before first paint so there is no flash -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
     />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <title>Navneet Prajapati | Portfolio</title>
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Navneet Prajapati",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://navneet.asyncapps.com/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
+        "sameAs": [
+          "https://www.linkedin.com/in/navneetprajapati26/",
+          "https://github.com/navneetprajapati26",
+          "https://www.youtube.com/@asyncapp"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>You need to enable JavaScript to view this portfolio.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

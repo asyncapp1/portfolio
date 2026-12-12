@@ -1,218 +1,237 @@
 import React from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
-import Section from '../common/Section';
-import Button from '../common/Button';
-import Icon from '../common/Icon';
-import { colors, spacing, shadows, borderRadius } from '../../styles/theme';
+import { FaGithub } from 'react-icons/fa6';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { colors, fonts, spacing, radius, media } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
-import { FaExternalLinkAlt, FaCalendarAlt, FaCode } from 'react-icons/fa';
+import { Project } from '../../data/types';
+import Section from '../common/Section';
+import Reveal from '../common/Reveal';
+import Icon from '../common/Icon';
+import { Tags, Tag, splitTech } from '../common/Tags';
 
-const ProjectsContainer = styled.div`
+const Featured = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: ${spacing.lg};
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
+
+  ${media.lg} { grid-template-columns: 1fr 1fr; }
+  ${media.md} { grid-template-columns: 1fr; }
 `;
 
-const ProjectCard = styled.div`
-  background-color: ${colors.background};
-  border-radius: ${borderRadius.lg};
-  overflow: hidden;
-  box-shadow: ${shadows.md};
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+const Card = styled.article`
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
-  
+  padding: ${spacing.xl};
+  background: ${colors.surface};
+  border: 1px solid ${colors.border};
+  border-radius: ${radius.lg};
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+
   &:hover {
-    transform: translateY(-10px);
-    box-shadow: ${shadows.lg};
+    border-color: ${colors.accent};
+    transform: translateY(-3px);
+  }
+
+  h3 {
+    font-family: ${fonts.display};
+    font-weight: 400;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    margin: ${spacing.lg} 0 ${spacing.md};
+    color: ${colors.text};
+  }
+
+  p {
+    color: ${colors.muted};
+    font-size: 0.95rem;
+    margin-bottom: ${spacing.lg};
+    flex: 1;
   }
 `;
 
-const ProjectImagePlaceholder = styled.div`
-  height: 200px;
-  background: linear-gradient(135deg, ${colors.primary} 0%, ${colors.accent} 100%);
+const Meta = styled.div`
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  color: ${colors.white};
-  font-size: 3rem;
-  font-weight: 700;
+  font-family: ${fonts.mono};
+  font-size: 0.75rem;
+  color: ${colors.subtle};
 `;
 
-const ProjectContent = styled.div`
-  padding: ${spacing.lg};
-  flex: 1;
+const Platform = styled.span`
+  color: ${colors.accent};
+  background: ${colors.accentSoft};
+  padding: 0.3rem 0.6rem;
+  border-radius: ${radius.full};
+`;
+
+const Links = styled.div`
   display: flex;
-  flex-direction: column;
-`;
-
-const ProjectHeader = styled.div`
-  margin-bottom: ${spacing.md};
-`;
-
-const ProjectTitle = styled.h3`
-  font-size: 1.2rem;
-  margin: 0 0 ${spacing.xs} 0;
-  color: ${colors.dark};
-  display: flex;
-  align-items: center;
-  gap: ${spacing.xs};
-`;
-
-const ProjectMeta = styled.div`
-  display: flex;
-  align-items: center;
   gap: ${spacing.md};
-  margin-bottom: ${spacing.sm};
-  font-size: 0.85rem;
-  color: ${colors.lightGrey};
-`;
+  margin-top: ${spacing.lg};
+  padding-top: ${spacing.md};
+  border-top: 1px solid ${colors.border};
 
-const ProjectDate = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${spacing.xs};
-`;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: ${colors.text};
 
-const ProjectTech = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${spacing.xs};
-`;
-
-const ProjectDescription = styled.p`
-  color: ${colors.lightGrey};
-  font-size: 0.95rem;
-  line-height: 1.6;
-  flex: 1;
-`;
-
-const ProjectFooter = styled.div`
-  display: flex;
-  gap: ${spacing.sm};
-  margin-top: ${spacing.md};
-`;
-
-const ProjectLink = styled.a`
-  color: ${colors.primary};
-  display: flex;
-  align-items: center;
-  gap: ${spacing.xs};
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  
-  &:hover {
-    color: ${colors.accent};
+    &:hover { color: ${colors.accent}; }
   }
 `;
+
+const MoreTitle = styled.h3`
+  font-family: ${fonts.mono};
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${colors.subtle};
+  margin: clamp(3rem, 6vw, 4.5rem) 0 ${spacing.md};
+`;
+
+const Rows = styled.ul`
+  border-top: 1px solid ${colors.border};
+`;
+
+const Row = styled.li`
+  border-bottom: 1px solid ${colors.border};
+
+  > a, > div {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: ${spacing.lg};
+    align-items: baseline;
+    padding: ${spacing.lg} 0;
+  }
+
+  > a:hover strong { color: ${colors.accent}; }
+
+  strong {
+    font-weight: 600;
+    color: ${colors.text};
+    transition: color 0.2s ease;
+  }
+
+  span { color: ${colors.muted}; font-size: 0.93rem; }
+
+  em {
+    font-style: normal;
+    font-family: ${fonts.mono};
+    font-size: 0.75rem;
+    color: ${colors.subtle};
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  ${media.md} {
+    > a, > div {
+      grid-template-columns: 1fr auto;
+      gap: 0.3rem ${spacing.md};
+    }
+    span { grid-column: 1 / -1; grid-row: 2; }
+  }
+`;
+
+const cleanDate = (d: string) => d.replace(/\s+/g, ' ').trim();
+
+const isCodeLink = (url?: string) => !!url && /github\.com/.test(url);
+
+const FeaturedCard: React.FC<{ project: Project }> = ({ project: p }) => {
+  const live = p.liveLink;
+  const code = isCodeLink(p.link) ? p.link : undefined;
+  return (
+    <Card>
+      <Meta>
+        {p.platform ? <Platform>{p.platform}</Platform> : <span />}
+        <span>{cleanDate(p.duration)}</span>
+      </Meta>
+      <h3>{p.title}</h3>
+      <p>{p.description[0]}</p>
+      <Tags>
+        {splitTech(p.technologies).map(t => (
+          <Tag key={t}>{t}</Tag>
+        ))}
+      </Tags>
+      {(live || code) && (
+        <Links>
+          {live && (
+            <a href={live} target="_blank" rel="noopener noreferrer">
+              View project <Icon icon={FiArrowUpRight} size={11} />
+            </a>
+          )}
+          {code && (
+            <a href={code} target="_blank" rel="noopener noreferrer">
+              <Icon icon={FaGithub} size={14} /> Code
+            </a>
+          )}
+        </Links>
+      )}
+    </Card>
+  );
+};
 
 const Projects: React.FC = () => {
-  // We don't need filtering right now
-  // const [filter, setFilter] = useState('all');
-  
-  // For now, just display all projects
-  const filteredProjects = profileData.projects;
-  
-  const getProjectInitials = (title: string) => {
-    return title
-      .split(' ')
-      .map(word => word[0])
-      .join('')
-      .substring(0, 2);
-  };
-  
+  const featured = profileData.projects.filter(p => p.featured);
+  const others = profileData.projects.filter(p => !p.featured);
+
   return (
-    <Section 
-      id="projects" 
-      title="Projects" 
-      subtitle="Some of my recent work and personal projects"
-      bgColor={colors.lightBackground}
+    <Section
+      id="projects"
+      eyebrow="03 · Projects"
+      title={<>Things I've <em>built</em>.</>}
+      intro="Apps on the Play Store, a published Flutter package, and products in progress."
     >
-      <ProjectsContainer>
-        {filteredProjects.map((project, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-          >
-            <ProjectCard>
-              <ProjectImagePlaceholder>
-                {getProjectInitials(project.title)}
-              </ProjectImagePlaceholder>
-              
-              <ProjectContent>
-                <ProjectHeader>
-                  <ProjectTitle>
-                    {project.title}
-                    {project.link && (
-                      <ProjectLink href={project.link} target="_blank" rel="noopener noreferrer">
-                        <Icon icon={FaExternalLinkAlt} />
-                      </ProjectLink>
-                    )}
-                  </ProjectTitle>
-                  
-                  <ProjectMeta>
-                    <ProjectDate>
-                      <Icon icon={FaCalendarAlt} />
-                      {project.duration}
-                    </ProjectDate>
-                    <ProjectTech>
-                      <Icon icon={FaCode} />
-                      {project.technologies.split(',')[0]}
-                    </ProjectTech>
-                  </ProjectMeta>
-                </ProjectHeader>
-                
-                <ProjectDescription>
-                  {project.description[0]}
-                </ProjectDescription>
-                
-                <ProjectFooter>
-                  {project.liveLink && (
-                    <Button 
-                      as="a" 
-                      href={project.liveLink} 
-                      size="small"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        window.open(project.liveLink, '_blank', 'noopener,noreferrer');
-                      }}
-                    >
-                      View Live
-                    </Button>
-                  )}
-                  
-                  {project.link && project.link.includes('github') && (
-                    <Button 
-                      as="a" 
-                      href={project.link} 
-                      variant="outlined"
-                      size="small"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        window.open(project.link, '_blank', 'noopener,noreferrer');
-                      }}
-                    >
-                      View Code
-                    </Button>
-                  )}
-                </ProjectFooter>
-              </ProjectContent>
-            </ProjectCard>
-          </motion.div>
+      <Featured>
+        {featured.map((p, i) => (
+          <Reveal key={p.title} delay={i * 0.08}>
+            <FeaturedCard project={p} />
+          </Reveal>
         ))}
-      </ProjectsContainer>
+      </Featured>
+
+      {others.length > 0 && (
+        <Reveal>
+          <MoreTitle>More projects</MoreTitle>
+          <Rows>
+            {others.map(p => {
+              const href = p.liveLink || p.link;
+              const inner = (
+                <>
+                  <strong>{p.title}</strong>
+                  <span>{p.description[0]}</span>
+                  <em>
+                    {p.platform ?? cleanDate(p.duration)}
+                    {href && <Icon icon={FiArrowUpRight} size={10} />}
+                  </em>
+                </>
+              );
+              return (
+                <Row key={p.title}>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {inner}
+                    </a>
+                  ) : (
+                    <div>{inner}</div>
+                  )}
+                </Row>
+              );
+            })}
+          </Rows>
+        </Reveal>
+      )}
     </Section>
   );
 };
 
-export default Projects; 
+export default Projects;

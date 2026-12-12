@@ -1,7 +1,16 @@
 import { ProfileData } from './types';
 
 export const profileData: ProfileData = {
-  name: "NAVNEET PRAJAPATI",
+  name: "Navneet Prajapati",
+  role: "Full Stack Developer",
+  tagline:
+    "I build cross-platform apps in Flutter and the Go and Node.js backends behind them, and I teach it on YouTube.",
+  about: [
+    "I'm an SDE 1 at Internshala in Gurugram, working across the stack with a focus on Flutter on the front end and Go on the back end. I like owning a feature end to end: the architecture, the UI that has to feel right on every screen size, and the API that keeps it fast.",
+    "Since 2022 I've shipped products for startups in India, the Netherlands and Canada, published apps on the Play Store and a package on pub.dev, and run AsyncApp, a YouTube channel about Flutter and full-stack development.",
+    "I care about clean architecture, offline-first apps, and code the next developer can read without a guide.",
+  ],
+  openToWork: true,
   location: "Gurugram, Haryana",
   phone: "+91 7271088606",
   email: "navneetprajapati26@gmail.com",
@@ -61,12 +70,12 @@ export const profileData: ProfileData = {
     {
       company: "Internshala",
       link: "https://internshala.com/",
-      position: "Associate Software Engineer",
+      position: "SDE 1",
       duration: "Feb 2024 - Present",
       location: "Gurugram",
       remote: false,
       description: [
-        "Promoted from intern to full-time role based on exceptional Flutter development performance",
+        "Grew from intern to Associate Software Engineer to SDE 1 on the strength of my Flutter work",
         "Designed and implemented iOS Flutter application architecture using Riverpod with clean architecture principles (Repository Pattern, Use Cases, and Domain-Driven Design)",
         "Developed a robust centralized cookie management system for API interactions using Dio, improving authentication workflows and security",
         "Created background API calling system with retry mechanisms and offline-first capabilities",
@@ -153,6 +162,19 @@ export const profileData: ProfileData = {
     }
   ],
   
+  youtubeChannel: {
+    name: "AsyncApp",
+    handle: "@asyncapp",
+    url: "https://www.youtube.com/@asyncapp",
+    description:
+      "Tutorials on Flutter and full-stack development: state management, app architecture, animations, and connecting Flutter to Go and Node.js backends on AWS and Firebase.",
+    topics: ["Flutter", "State management", "App architecture", "Animations", "Go", "Node.js", "AWS", "Firebase"],
+    subscribers: "",
+    // Add videos here. Only the id and title are required; the thumbnail is loaded from YouTube.
+    // Example: { id: "dQw4w9WgXcQ", title: "Riverpod in 20 minutes", published: "Mar 2025", views: "12K views" },
+    videos: [],
+  },
+
   projects: [
     {
       title: "Parcha (Invoice & Inventory System)",
@@ -166,7 +188,9 @@ export const profileData: ProfileData = {
         "Created custom PDF invoice generation with integrated UPI payment QR codes",
         "Built responsive UI with multiple themes and layout adaptations for different device sizes"
       ],
-      liveLink: "https://play.google.com/store/apps/details?id=com.myligh.parcha.parcha_app"
+      liveLink: "https://play.google.com/store/apps/details?id=com.myligh.parcha.parcha_app",
+      featured: true,
+      platform: "Play Store"
     },
     {
       title: "Restaurant Management Suite",
@@ -179,7 +203,9 @@ export const profileData: ProfileData = {
         "Building responsive UIs that adapt to mobile, tablet, and desktop form factors",
         "Creating custom Flutter widgets for tableside ordering and menu management",
         "Integrating with RESTful API backend built with Go for real-time data synchronization"
-      ]
+      ],
+      featured: true,
+      platform: "In progress"
     },
     {
       title: "Utility Flutter for Pub.dev",
@@ -192,7 +218,9 @@ export const profileData: ProfileData = {
         "Created easy-to-use shared preferences wrapper for local storage with type safety",
         "Wrote comprehensive documentation and examples for developer adoption"
       ],
-      liveLink: "https://pub.dev/packages/utility_flutter"
+      liveLink: "https://pub.dev/packages/utility_flutter",
+      featured: true,
+      platform: "pub.dev"
     },
     {
       title: "Shyampatt (Painting Canvas and Whiteboard)",
@@ -205,7 +233,8 @@ export const profileData: ProfileData = {
         "Used Riverpod for state management of complex drawing state (strokes, colors, brush sizes)",
         "Created persistent storage system using Hive DB for saving and loading drawings"
       ],
-      liveLink: "https://play.google.com/store/apps/details?id=com.mylight.shyampatt"
+      liveLink: "https://play.google.com/store/apps/details?id=com.mylight.shyampatt",
+      platform: "Play Store"
     },
     {
       title: "File Size Reducer",
@@ -217,7 +246,8 @@ export const profileData: ProfileData = {
         "Implemented Go Routes for declarative routing and deep linking support",
         "Created custom UI for file upload, quality selection, and download interfaces",
         "Integrated with Express.js backend for file processing and compression"
-      ]
+      ],
+      platform: "GitHub"
     },
     {
       title: "Dynamic Wallpaper Application",
@@ -230,7 +260,8 @@ export const profileData: ProfileData = {
         "Built custom grid layout with lazy loading and image caching for optimal performance",
         "Integrated with REST API for fetching wallpaper collections with search functionality"
       ],
-      liveLink: "https://play.google.com/store/apps/details?id=com.mylight.wallApp"
+      liveLink: "https://play.google.com/store/apps/details?id=com.mylight.wallApp",
+      platform: "Play Store"
     }
   ],
   

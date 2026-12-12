@@ -1,104 +1,83 @@
 import React from 'react';
-import styled, { css } from 'styled-components';
-import { colors, spacing } from '../../styles/theme';
+import styled from 'styled-components';
+import { colors, fonts, spacing, maxWidth, media } from '../../styles/theme';
+import Reveal from './Reveal';
 
 interface SectionProps {
-  id?: string;
-  title?: string;
-  subtitle?: string;
+  id: string;
+  /** Small mono label above the title, e.g. "01 · About". */
+  eyebrow?: string;
+  title?: React.ReactNode;
+  intro?: React.ReactNode;
   children: React.ReactNode;
-  bgColor?: string;
-  fullWidth?: boolean;
-  noPadding?: boolean;
-  centered?: boolean;
-  className?: string;
 }
 
-const SectionContainer = styled.section<{
-  bgColor?: string;
-  noPadding?: boolean;
-  fullWidth?: boolean;
-}>`
-  background-color: ${props => props.bgColor || 'transparent'};
-  padding: ${props => props.noPadding ? '0' : `${spacing.xxl} 0`};
-  
-  ${props => props.fullWidth && css`
-    width: 100%;
-  `}
-  
-  @media (max-width: 768px) {
-    padding: ${props => props.noPadding ? '0' : `${spacing.xl} 0`};
-  }
+const Wrapper = styled.section`
+  padding: ${spacing.section} 0;
+  border-top: 1px solid ${colors.border};
 `;
 
-const SectionContent = styled.div<{ centered?: boolean; fullWidth?: boolean }>`
+export const Container = styled.div`
   width: 100%;
-  max-width: ${props => props.fullWidth ? '100%' : '1200px'};
+  max-width: ${maxWidth};
   margin: 0 auto;
-  padding: ${props => props.fullWidth ? '0' : `0 ${spacing.lg}`};
-  
-  ${props => props.centered && css`
-    text-align: center;
-  `}
-`;
+  padding: 0 ${spacing.xl};
 
-const SectionHeader = styled.div`
-  margin-bottom: ${spacing.xl};
-`;
-
-const SectionTitle = styled.h2`
-  color: ${colors.dark};
-  margin-bottom: ${spacing.sm};
-  position: relative;
-  display: inline-block;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 60px;
-    height: 3px;
-    background-color: ${colors.primary};
+  ${media.sm} {
+    padding: 0 ${spacing.lg};
   }
 `;
 
-const SectionSubtitle = styled.p`
-  color: ${colors.lightGrey};
-  font-size: 1.1rem;
+const Header = styled.header`
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 720px;
+`;
+
+export const Eyebrow = styled.p`
+  font-family: ${fonts.mono};
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${colors.accent};
+  margin-bottom: ${spacing.md};
+`;
+
+const Title = styled.h2`
+  font-family: ${fonts.display};
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: ${colors.text};
+
+  em {
+    font-style: italic;
+    color: ${colors.accent};
+  }
+`;
+
+const Intro = styled.p`
+  margin-top: ${spacing.md};
+  color: ${colors.muted};
+  font-size: 1.05rem;
   max-width: 600px;
 `;
 
-export const Section: React.FC<SectionProps> = ({
-  id,
-  title,
-  subtitle,
-  children,
-  bgColor,
-  fullWidth = false,
-  noPadding = false,
-  centered = false,
-  className,
-}) => {
-  return (
-    <SectionContainer 
-      id={id} 
-      bgColor={bgColor} 
-      noPadding={noPadding} 
-      fullWidth={fullWidth}
-      className={className}
-    >
-      <SectionContent centered={centered} fullWidth={fullWidth}>
-        {(title || subtitle) && (
-          <SectionHeader>
-            {title && <SectionTitle>{title}</SectionTitle>}
-            {subtitle && <SectionSubtitle>{subtitle}</SectionSubtitle>}
-          </SectionHeader>
-        )}
-        {children}
-      </SectionContent>
-    </SectionContainer>
-  );
-};
+const Section: React.FC<SectionProps> = ({ id, eyebrow, title, intro, children }) => (
+  <Wrapper id={id} aria-labelledby={title ? `${id}-title` : undefined}>
+    <Container>
+      {(eyebrow || title) && (
+        <Reveal>
+          <Header>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            {title && <Title id={`${id}-title`}>{title}</Title>}
+            {intro && <Intro>{intro}</Intro>}
+          </Header>
+        </Reveal>
+      )}
+      {children}
+    </Container>
+  </Wrapper>
+);
 
-export default Section; 
+export default Section;

@@ -1,216 +1,197 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
-import Section from '../common/Section';
-import Card from '../common/Card';
-import Badge from '../common/Badge';
-import { colors, spacing, shadows, borderRadius } from '../../styles/theme';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { colors, fonts, spacing, media } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
-import { FaExternalLinkAlt, FaMapMarkerAlt, FaCalendarAlt } from 'react-icons/fa';
+import Section from '../common/Section';
+import Reveal from '../common/Reveal';
 import Icon from '../common/Icon';
+import { Tags, Tag, splitTech } from '../common/Tags';
 
-const ExperienceContainer = styled.div`
-  display: flex;
-  flex-direction: column;
+const List = styled.ol`
+  border-top: 1px solid ${colors.border};
+`;
+
+const Item = styled.li`
+  border-bottom: 1px solid ${colors.border};
+`;
+
+const Toggle = styled.button`
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 11rem 1fr auto;
+  align-items: baseline;
   gap: ${spacing.lg};
-`;
-
-const ExperienceCard = styled.div`
-  background-color: ${colors.lightBackground};
-  border-radius: ${borderRadius.lg};
-  padding: ${spacing.lg};
-  box-shadow: ${shadows.md};
-  margin-bottom: ${spacing.lg};
-  border-left: 4px solid ${colors.primary};
-  transition: transform 0.3s ease;
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: ${shadows.lg};
-  }
-`;
-
-const ExperienceHeader = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: ${spacing.md};
-  
-  @media (max-width: 768px) {
-    flex-direction: column;
-    gap: ${spacing.sm};
-  }
-`;
-
-const CompanyInfo = styled.div`
-  flex: 1;
-`;
-
-const CompanyName = styled.h3`
-  font-size: 1.25rem;
-  color: ${colors.white};
-  margin: 0 0 ${spacing.xs} 0;
-  display: flex;
-  align-items: center;
-  gap: ${spacing.xs};
-`;
-
-const ExternalLink = styled.a`
-  color: ${colors.primary};
-  font-size: 0.875rem;
+  padding: ${spacing.lg} 0;
   transition: color 0.2s ease;
-  
-  &:hover {
-    color: ${colors.accent};
+
+  &:hover h3 { color: ${colors.accent}; }
+
+  ${media.md} {
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem ${spacing.md};
+
+    time { grid-column: 1 / -1; order: -1; }
   }
 `;
 
-const PositionTitle = styled.h4`
-  font-size: 1.1rem;
-  color: ${colors.dark};
-  margin: 0;
-  font-weight: 500;
+const When = styled.time`
+  font-family: ${fonts.mono};
+  font-size: 0.78rem;
+  color: ${colors.subtle};
 `;
 
-const MetaInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  
-  @media (max-width: 768px) {
-    align-items: flex-start;
+const Head = styled.div`
+  h3 {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 600;
+    color: ${colors.text};
+    transition: color 0.2s ease;
+  }
+
+  p {
+    color: ${colors.muted};
+    font-size: 0.95rem;
+    margin-top: 0.15rem;
   }
 `;
 
-const Duration = styled.div`
-  display: flex;
+const Plus = styled.span<{ $open: boolean }>`
+  position: relative;
+  width: 14px;
+  height: 14px;
+  align-self: center;
+  color: ${colors.muted};
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s ease;
+  }
+
+  &::after {
+    transform: rotate(${p => (p.$open ? '0deg' : '90deg')});
+  }
+`;
+
+const Details = styled(motion.div)`
+  overflow: hidden;
+`;
+
+const DetailsInner = styled.div`
+  padding: 0 0 ${spacing.xl} calc(11rem + ${spacing.lg});
+
+  ${media.md} { padding-left: 0; }
+
+  ul {
+    margin-bottom: ${spacing.lg};
+  }
+
+  li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: ${colors.muted};
+    margin-bottom: 0.55rem;
+    max-width: 62ch;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 6px;
+      height: 1px;
+      background: ${colors.accent};
+    }
+  }
+`;
+
+const CompanyLink = styled.a`
+  display: inline-flex;
   align-items: center;
-  gap: ${spacing.xs};
-  font-size: 0.875rem;
-  color: ${colors.lightGrey};
-  margin-bottom: ${spacing.xs};
-`;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: ${colors.accent};
+  margin-bottom: ${spacing.md};
 
-const Location = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${spacing.xs};
-  font-size: 0.875rem;
-  color: ${colors.lightGrey};
-`;
-
-const RemoteTag = styled.span`
-  background-color: ${colors.tagAccent};
-  color: ${colors.background};
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 20px;
-  margin-left: ${spacing.xs};
-`;
-
-const Divider = styled.hr`
-  border: 0;
-  height: 1px;
-  background-color: ${colors.lightBackground};
-  margin: ${spacing.md} 0;
-`;
-
-const Description = styled.div`
-  margin-top: ${spacing.md};
-`;
-
-const DescriptionList = styled.ul`
-  padding-left: 1.2rem;
-  margin: 0;
-`;
-
-const DescriptionItem = styled.li`
-  margin-bottom: ${spacing.xs};
-  color: ${colors.dark};
-  font-size: 0.95rem;
-  line-height: 1.6;
-`;
-
-const TechBadges = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: ${spacing.md};
+  &:hover { text-decoration: underline; text-underline-offset: 3px; }
 `;
 
 const Experience: React.FC = () => {
+  const [open, setOpen] = useState<number | null>(0);
+
   return (
-    <Section 
-      id="experience" 
-      title="Work Experience" 
-      subtitle="My professional journey and career experience"
+    <Section
+      id="experience"
+      eyebrow="02 · Experience"
+      title={<>Where I've <em>worked</em>.</>}
+      intro="Product teams, remote startups and my own channel. Select a role for details."
     >
-      <ExperienceContainer>
-        {profileData.experiences.map((experience, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-          >
-            <ExperienceCard>
-              <ExperienceHeader>
-                <CompanyInfo>
-                  <CompanyName>
-                    {experience.company}
-                    {experience.link && (
-                      <ExternalLink href={experience.link} target="_blank" rel="noopener noreferrer">
-                        <Icon icon={FaExternalLinkAlt} />
-                      </ExternalLink>
-                    )}
-                  </CompanyName>
-                  <PositionTitle>{experience.position}</PositionTitle>
-                </CompanyInfo>
-                
-                <MetaInfo>
-                  <Duration>
-                    <Icon icon={FaCalendarAlt} />
-                    {experience.duration}
-                  </Duration>
-                  <Location>
-                    <Icon icon={FaMapMarkerAlt} />
-                    {experience.location}
-                    {experience.remote && <RemoteTag>Remote</RemoteTag>}
-                  </Location>
-                </MetaInfo>
-              </ExperienceHeader>
-              
-              <Divider />
-              
-              <Description>
-                <DescriptionList>
-                  {experience.description.map((item, descIndex) => (
-                    <DescriptionItem key={descIndex}>{item}</DescriptionItem>
-                  ))}
-                </DescriptionList>
-              </Description>
-              
-              {experience.technologies && (
-                <TechBadges>
-                  {experience.technologies.split(',').map((tech, techIndex) => (
-                    <Badge 
-                      key={techIndex} 
-                      variant={techIndex % 3 === 0 ? 'primary' : techIndex % 3 === 1 ? 'success' : 'info'}
-                      size="small"
+      <Reveal>
+        <List>
+          {profileData.experiences.map((exp, i) => {
+            const isOpen = open === i;
+            const panelId = `exp-panel-${i}`;
+            return (
+              <Item key={exp.company + exp.position}>
+                <Toggle onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={panelId}>
+                  <When>{exp.duration}</When>
+                  <Head>
+                    <h3>
+                      {exp.position} · {exp.company}
+                    </h3>
+                    <p>
+                      {exp.location}
+                      {exp.remote ? ' · Remote' : ''}
+                    </p>
+                  </Head>
+                  <Plus $open={isOpen} aria-hidden="true" />
+                </Toggle>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <Details
+                      id={panelId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      {tech.trim()}
-                    </Badge>
-                  ))}
-                </TechBadges>
-              )}
-            </ExperienceCard>
-          </motion.div>
-        ))}
-      </ExperienceContainer>
+                      <DetailsInner>
+                        {exp.link && (
+                          <CompanyLink href={exp.link} target="_blank" rel="noopener noreferrer">
+                            {exp.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                            <Icon icon={FiArrowUpRight} size={11} />
+                          </CompanyLink>
+                        )}
+                        <ul>
+                          {exp.description.map((d, j) => (
+                            <li key={j}>{d}</li>
+                          ))}
+                        </ul>
+                        <Tags>
+                          {splitTech(exp.technologies).map(t => (
+                            <Tag key={t}>{t}</Tag>
+                          ))}
+                        </Tags>
+                      </DetailsInner>
+                    </Details>
+                  )}
+                </AnimatePresence>
+              </Item>
+            );
+          })}
+        </List>
+      </Reveal>
     </Section>
   );
 };
 
-export default Experience; 
+export default Experience;

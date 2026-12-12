@@ -1,339 +1,196 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import { FaCopy, FaCheck, FaLinkedin, FaGithub, FaYoutube, FaPhone, FaLocationDot, FaArrowRight } from 'react-icons/fa6';
+import { colors, fonts, spacing, radius, media } from '../../styles/theme';
+import { profileData } from '../../data/profileData';
 import Section from '../common/Section';
+import Reveal from '../common/Reveal';
 import Button from '../common/Button';
 import Icon from '../common/Icon';
-import { colors, spacing, shadows, borderRadius } from '../../styles/theme';
-import { profileData } from '../../data/profileData';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaYoutube } from 'react-icons/fa';
 
-const ContactContainer = styled.div`
+const Grid = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: ${spacing.xl};
-  
-  @media (max-width: 992px) {
-    grid-template-columns: 1fr;
-  }
+  gap: clamp(2rem, 6vw, 5rem);
+
+  ${media.lg} { grid-template-columns: 1fr; }
 `;
 
-const ContactInfo = styled.div``;
-
-const ContactForm = styled.div`
-  background-color: ${colors.lightBackground};
-  padding: ${spacing.lg};
-  border-radius: ${borderRadius.lg};
-  box-shadow: ${shadows.md};
-  
-  @media (max-width: 992px) {
-    order: -1;
-  }
-`;
-
-const ContactTitle = styled.h3`
-  font-size: 1.5rem;
-  margin-bottom: ${spacing.md};
-  color: ${colors.dark};
-  position: relative;
-  display: inline-block;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 0;
-    width: 40px;
-    height: 2px;
-    background-color: ${colors.primary};
-  }
-`;
-
-const ContactText = styled.p`
-  margin-bottom: ${spacing.md};
-  color: ${colors.lightGrey};
-  line-height: 1.7;
-  font-size: 1.05rem;
-`;
-
-const ContactDetailsContainer = styled.div`
-  margin-top: ${spacing.lg};
-  display: flex;
-  flex-direction: column;
-  gap: ${spacing.md};
-`;
-
-const ContactItem = styled.div`
+const Email = styled.div`
   display: flex;
   align-items: center;
-  gap: ${spacing.md};
+  flex-wrap: wrap;
+  gap: ${spacing.sm};
+  margin-bottom: ${spacing.xl};
+
+  a {
+    font-family: ${fonts.display};
+    font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+    line-height: 1.2;
+    color: ${colors.text};
+    border-bottom: 1px solid ${colors.border};
+    transition: border-color 0.2s ease, color 0.2s ease;
+    word-break: break-all;
+
+    &:hover { color: ${colors.accent}; border-color: ${colors.accent}; }
+  }
 `;
 
-const ContactIcon = styled.div`
-  width: 40px;
-  height: 40px;
-  border-radius: ${borderRadius.full};
-  background-color: ${colors.primary};
-  color: ${colors.white};
-  display: flex;
-  justify-content: center;
+const CopyButton = styled.button`
+  display: inline-flex;
   align-items: center;
-  font-size: 1.2rem;
+  gap: 0.35rem;
+  font-family: ${fonts.mono};
+  font-size: 0.75rem;
+  color: ${colors.muted};
+  padding: 0.4rem 0.7rem;
+  border: 1px solid ${colors.border};
+  border-radius: ${radius.full};
+
+  &:hover { color: ${colors.text}; border-color: ${colors.text}; }
 `;
 
-const ContactItemContent = styled.div``;
-
-const ContactItemTitle = styled.h4`
-  font-size: 1.1rem;
-  color: ${colors.dark};
-  margin: 0 0 ${spacing.xs} 0;
-`;
-
-const ContactItemValue = styled.a`
-  font-size: 1rem;
-  color: ${colors.lightGrey};
-  text-decoration: none;
-  transition: color 0.2s ease;
-  
-  &:hover {
-    color: ${colors.primary};
-  }
-`;
-
-const SocialLinks = styled.div`
-  display: flex;
+const Details = styled.ul`
+  display: grid;
   gap: ${spacing.md};
-  margin-top: ${spacing.lg};
+  color: ${colors.muted};
+  margin-bottom: ${spacing.xl};
+
+  li { display: flex; align-items: center; gap: 0.75rem; }
+  a:hover { color: ${colors.text}; }
 `;
 
-const SocialLink = styled.a`
-  width: 40px;
-  height: 40px;
-  border-radius: ${borderRadius.full};
-  background-color: ${colors.primary};
-  color: ${colors.white};
+const Socials = styled.div`
   display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    transform: translateY(-5px);
-    background-color: ${colors.accent};
+  flex-wrap: wrap;
+  gap: ${spacing.sm};
+`;
+
+const Form = styled.form`
+  display: grid;
+  gap: ${spacing.md};
+  padding: ${spacing.xl};
+  background: ${colors.surface};
+  border: 1px solid ${colors.border};
+  border-radius: ${radius.lg};
+
+  ${media.sm} { padding: ${spacing.lg}; }
+`;
+
+const Field = styled.label`
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: ${colors.muted};
+
+  input, textarea {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    font-size: 0.95rem;
+    color: ${colors.text};
+    background: ${colors.bg};
+    border: 1px solid ${colors.border};
+    border-radius: ${radius.md};
+    transition: border-color 0.2s ease;
+
+    &::placeholder { color: ${colors.subtle}; }
+    &:focus { outline: none; border-color: ${colors.accent}; }
   }
+
+  textarea { min-height: 140px; resize: vertical; }
 `;
 
-const FormGroup = styled.div`
-  margin-bottom: ${spacing.md};
-`;
-
-const FormLabel = styled.label`
-  display: block;
-  margin-bottom: ${spacing.xs};
-  font-size: 0.9rem;
-  color: ${colors.darkGrey};
-`;
-
-const FormInput = styled.input`
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid ${colors.lightGrey};
-  border-radius: ${borderRadius.md};
-  font-size: 1rem;
-  transition: border-color 0.3s ease;
-  
-  &:focus {
-    outline: none;
-    border-color: ${colors.primary};
-  }
-`;
-
-const FormTextarea = styled.textarea`
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid ${colors.lightGrey};
-  border-radius: ${borderRadius.md};
-  font-size: 1rem;
-  min-height: 150px;
-  resize: vertical;
-  transition: border-color 0.3s ease;
-  
-  &:focus {
-    outline: none;
-    border-color: ${colors.primary};
-  }
-`;
-
-const ContactFormCard = styled.div`
-  background-color: ${colors.lightBackground};
-  border-radius: 8px;
-  padding: 2rem;
-  box-shadow: ${shadows.md};
+const Note = styled.p`
+  font-size: 0.8rem;
+  color: ${colors.subtle};
 `;
 
 const Contact: React.FC = () => {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-  
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormState({
-      ...formState,
-      [e.target.name]: e.target.value,
-    });
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: '', subject: '', message: '' });
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profileData.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profileData.email}`;
+    }
   };
-  
-  const handleSubmit = (e: React.FormEvent) => {
+
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+
+  // No backend: the form opens the visitor's email app with everything filled in.
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would handle form submission here
-    // For this demo, we'll just log the form data
-    console.log(formState);
-    
-    // Redirect to email client as a fallback
-    window.location.href = `mailto:${profileData.email}?subject=${encodeURIComponent(formState.subject)}&body=${encodeURIComponent(`Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`)}`;
+    const subject = form.subject || `Hello from ${form.name || 'your portfolio'}`;
+    const body = `${form.message}\n\n${form.name}`;
+    window.location.href = `mailto:${profileData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
-  
+
   return (
-    <Section 
-      id="contact" 
-      title="Contact Me" 
-      subtitle="Get in touch with me for collaborations or opportunities"
+    <Section
+      id="contact"
+      eyebrow="05 · Contact"
+      title={<>Let's build <em>something</em>.</>}
+      intro="Hiring, freelance work, or a question about one of my videos: my inbox is open."
     >
-      <ContactContainer>
-        <ContactInfo>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <ContactTitle>Let's Talk</ContactTitle>
-            <ContactText>
-              Feel free to reach out to me for job opportunities, collaborations, or just to say hello.
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            </ContactText>
-            
-            <ContactDetailsContainer>
-              <ContactItem>
-                <ContactIcon>
-                  <Icon icon={FaEnvelope} />
-                </ContactIcon>
-                <ContactItemContent>
-                  <ContactItemTitle>Email</ContactItemTitle>
-                  <ContactItemValue href={`mailto:${profileData.email}`}>
-                    {profileData.email}
-                  </ContactItemValue>
-                </ContactItemContent>
-              </ContactItem>
-              
-              <ContactItem>
-                <ContactIcon>
-                  <Icon icon={FaPhone} />
-                </ContactIcon>
-                <ContactItemContent>
-                  <ContactItemTitle>Phone</ContactItemTitle>
-                  <ContactItemValue href={`tel:${profileData.phone}`}>
-                    {profileData.phone}
-                  </ContactItemValue>
-                </ContactItemContent>
-              </ContactItem>
-              
-              <ContactItem>
-                <ContactIcon>
-                  <Icon icon={FaMapMarkerAlt} />
-                </ContactIcon>
-                <ContactItemContent>
-                  <ContactItemTitle>Location</ContactItemTitle>
-                  <ContactItemValue as="span">
-                    {profileData.location}
-                  </ContactItemValue>
-                </ContactItemContent>
-              </ContactItem>
-            </ContactDetailsContainer>
-            
-            <SocialLinks>
-              <SocialLink href={profileData.linkedin} target="_blank" rel="noopener noreferrer">
-                <Icon icon={FaLinkedin} />
-              </SocialLink>
-              <SocialLink href={profileData.github} target="_blank" rel="noopener noreferrer">
-                <Icon icon={FaGithub} />
-              </SocialLink>
-              <SocialLink href={profileData.youtube} target="_blank" rel="noopener noreferrer">
-                <Icon icon={FaYoutube} />
-              </SocialLink>
-            </SocialLinks>
-          </motion.div>
-        </ContactInfo>
-        
-        <ContactForm>
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <ContactTitle>Send a Message</ContactTitle>
-            
-            <FormGroup>
-              <FormLabel htmlFor="name">Name</FormLabel>
-              <FormInput 
-                type="text" 
-                id="name" 
-                name="name" 
-                value={formState.name} 
-                onChange={handleChange} 
-                required 
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel htmlFor="email">Email</FormLabel>
-              <FormInput 
-                type="email" 
-                id="email" 
-                name="email" 
-                value={formState.email} 
-                onChange={handleChange} 
-                required 
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel htmlFor="subject">Subject</FormLabel>
-              <FormInput 
-                type="text" 
-                id="subject" 
-                name="subject" 
-                value={formState.subject} 
-                onChange={handleChange} 
-                required 
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel htmlFor="message">Message</FormLabel>
-              <FormTextarea 
-                id="message" 
-                name="message" 
-                value={formState.message} 
-                onChange={handleChange} 
-                required 
-              />
-            </FormGroup>
-            
-            <Button type="submit" fullWidth>
-              Send Message
+      <Grid>
+        <Reveal>
+          <Email>
+            <a href={`mailto:${profileData.email}`}>{profileData.email}</a>
+            <CopyButton onClick={copy} aria-live="polite">
+              <Icon icon={copied ? FaCheck : FaCopy} size={11} /> {copied ? 'Copied' : 'Copy'}
+            </CopyButton>
+          </Email>
+          <Details>
+            <li>
+              <Icon icon={FaPhone} size={14} />
+              <a href={`tel:${profileData.phone.replace(/\s/g, '')}`}>{profileData.phone}</a>
+            </li>
+            <li>
+              <Icon icon={FaLocationDot} size={14} />
+              {profileData.location}
+            </li>
+          </Details>
+          <Socials>
+            <Button as="a" href={profileData.linkedin} target="_blank" rel="noopener noreferrer" $variant="ghost" $size="sm">
+              <Icon icon={FaLinkedin} /> LinkedIn
             </Button>
-          </motion.form>
-        </ContactForm>
-      </ContactContainer>
+            <Button as="a" href={profileData.github} target="_blank" rel="noopener noreferrer" $variant="ghost" $size="sm">
+              <Icon icon={FaGithub} /> GitHub
+            </Button>
+            <Button as="a" href={profileData.youtube} target="_blank" rel="noopener noreferrer" $variant="ghost" $size="sm">
+              <Icon icon={FaYoutube} /> YouTube
+            </Button>
+          </Socials>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <Form onSubmit={onSubmit}>
+            <Field>
+              Your name
+              <input name="name" value={form.name} onChange={onChange} placeholder="Jane Doe" autoComplete="name" required />
+            </Field>
+            <Field>
+              Subject
+              <input name="subject" value={form.subject} onChange={onChange} placeholder="Flutter role at Acme" />
+            </Field>
+            <Field>
+              Message
+              <textarea name="message" value={form.message} onChange={onChange} placeholder="Tell me a bit about it…" required />
+            </Field>
+            <Button type="submit">
+              Write the email <Icon icon={FaArrowRight} size={12} />
+            </Button>
+            <Note>Opens your email app with this message filled in.</Note>
+          </Form>
+        </Reveal>
+      </Grid>
     </Section>
   );
 };
 
-export default Contact; 
+export default Contact;

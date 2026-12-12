@@ -1,206 +1,209 @@
-import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
-import { Link } from 'react-router-dom';
-import { colors, shadows, zIndices, transitions } from '../../styles/theme';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import styled, { css } from 'styled-components';
+import { FaMoon, FaSun } from 'react-icons/fa';
+import { HiOutlineMenuAlt4, HiX } from 'react-icons/hi';
+import { colors, fonts, radius, zIndices, maxWidth, media, spacing } from '../../styles/theme';
+import { profileData } from '../../data/profileData';
 import Icon from './Icon';
+import { ThemeMode } from './useTheme';
 
-const Header = styled.header<{ isScrolled: boolean }>`
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const Header = styled.header<{ $scrolled: boolean }>`
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0 0 auto 0;
   z-index: ${zIndices.navigation};
-  background-color: ${props => props.isScrolled ? colors.lightBackground : 'transparent'};
-  transition: ${transitions.default};
-  box-shadow: ${props => props.isScrolled ? shadows.md : 'none'};
-  padding: ${props => props.isScrolled ? '0.8rem 0' : '1.5rem 0'};
+  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+  border-bottom: 1px solid transparent;
+
+  ${p =>
+    p.$scrolled &&
+    css`
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(150%) blur(12px);
+      -webkit-backdrop-filter: saturate(150%) blur(12px);
+      border-bottom-color: ${colors.border};
+    `}
 `;
 
-const NavContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1200px;
+const Bar = styled.nav`
+  max-width: ${maxWidth};
   margin: 0 auto;
-  padding: 0 1.5rem;
-`;
-
-const Logo = styled(Link)`
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: ${colors.primary};
-  text-decoration: none;
+  padding: 0 ${spacing.xl};
+  height: 68px;
   display: flex;
   align-items: center;
-  
-  &:hover {
-    color: ${colors.accent};
-  }
+  justify-content: space-between;
+  gap: ${spacing.lg};
+
+  ${media.sm} { padding: 0 ${spacing.lg}; }
 `;
 
-const NavList = styled.ul<{ isOpen: boolean }>`
+const Brand = styled.a`
+  font-family: ${fonts.display};
+  font-size: 1.5rem;
+  line-height: 1;
+  color: ${colors.text};
+
+  span { color: ${colors.accent}; }
+`;
+
+const Links = styled.ul<{ $open: boolean }>`
   display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  
-  @media (max-width: 768px) {
+  align-items: center;
+  gap: 0.25rem;
+
+  ${media.md} {
     position: fixed;
-    top: 0;
-    right: 0;
-    height: 100vh;
-    width: 250px;
+    inset: 68px 0 auto 0;
     flex-direction: column;
-    background-color: ${colors.background};
-    box-shadow: ${shadows.lg};
-    padding: 2rem;
-    transform: ${props => props.isOpen ? 'translateX(0)' : 'translateX(100%)'};
-    transition: transform 0.3s ease-in-out;
-    z-index: ${zIndices.modal};
+    align-items: stretch;
+    gap: 0;
+    padding: ${spacing.md} ${spacing.lg} ${spacing.xl};
+    background: ${colors.bg};
+    border-bottom: 1px solid ${colors.border};
+    transform: translateY(${p => (p.$open ? '0' : '-8px')});
+    opacity: ${p => (p.$open ? 1 : 0)};
+    pointer-events: ${p => (p.$open ? 'auto' : 'none')};
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 `;
 
-const NavItem = styled.li`
-  margin-left: 2rem;
-  
-  @media (max-width: 768px) {
-    margin: 1rem 0;
+const NavLink = styled.a<{ $active: boolean }>`
+  display: block;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: ${radius.full};
+  color: ${p => (p.$active ? colors.text : colors.muted)};
+  background: ${p => (p.$active ? colors.surface : 'transparent')};
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  &:hover { color: ${colors.text}; }
+
+  ${media.md} {
+    font-size: 1.1rem;
+    padding: 0.85rem 0.25rem;
+    border-radius: 0;
+    background: none;
+    border-bottom: 1px solid ${colors.border};
   }
 `;
 
-const NavLink = styled(Link)`
-  color: ${colors.dark};
-  text-decoration: none;
-  font-weight: 500;
-  position: relative;
-  transition: color 0.3s ease;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: ${colors.primary};
-    transition: width 0.3s ease;
-  }
-  
-  &:hover, &.active {
-    color: ${colors.primary};
-    
-    &::after {
-      width: 100%;
-    }
-  }
+const Actions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 `;
 
-const HamburgerButton = styled.button`
+const IconButton = styled.button`
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: ${radius.full};
+  color: ${colors.muted};
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  &:hover { color: ${colors.text}; background: ${colors.surface}; }
+`;
+
+const MenuButton = styled(IconButton)`
   display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1.5rem;
-  color: ${colors.dark};
-  transition: color 0.3s ease;
-  z-index: ${zIndices.navigation + 1};
-  
-  &:hover {
-    color: ${colors.primary};
-  }
-  
-  @media (max-width: 768px) {
-    display: block;
-  }
-`;
-
-const CloseButton = styled.button`
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: ${colors.dark};
-  transition: color 0.3s ease;
-  
-  &:hover {
-    color: ${colors.primary};
-  }
-  
-  @media (min-width: 769px) {
-    display: none;
-  }
+  font-size: 1.4rem;
+  ${media.md} { display: grid; }
 `;
 
 interface NavbarProps {
-  logoText?: string;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ logoText = 'Navneet Prajapati' }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  // Highlight the section in the middle of the viewport.
+  useEffect(() => {
+    const sections = links
+      .map(l => document.getElementById(l.id))
+      .filter((el): el is HTMLElement => !!el);
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach(s => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
 
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const [first, last] = profileData.name.split(' ');
 
   return (
-    <Header isScrolled={isScrolled}>
-      <NavContainer>
-        <Logo to="/">{logoText}</Logo>
-        
-        <HamburgerButton onClick={toggleMenu}>
-          <Icon icon={FaBars} />
-        </HamburgerButton>
-        
-        <NavList isOpen={isMenuOpen}>
-          <CloseButton onClick={closeMenu}>
-            <Icon icon={FaTimes} />
-          </CloseButton>
-          
-          <NavItem>
-            <NavLink to="/#about" onClick={closeMenu}>About</NavLink>
-          </NavItem>
-          
-          <NavItem>
-            <NavLink to="/#experience" onClick={closeMenu}>Experience</NavLink>
-          </NavItem>
-          
-          <NavItem>
-            <NavLink to="/#projects" onClick={closeMenu}>Projects</NavLink>
-          </NavItem>
-          
-          <NavItem>
-            <NavLink to="/#skills" onClick={closeMenu}>Skills</NavLink>
-          </NavItem>
-          
-          <NavItem>
-            <NavLink to="/#contact" onClick={closeMenu}>Contact</NavLink>
-          </NavItem>
-        </NavList>
-      </NavContainer>
+    <Header $scrolled={scrolled || open}>
+      <Bar aria-label="Main">
+        <Brand href="#top" onClick={() => setOpen(false)}>
+          {first}
+          {last && <span>.</span>}
+        </Brand>
+
+        <Links id="nav-links" $open={open}>
+          {links.map(l => (
+            <li key={l.id}>
+              <NavLink
+                href={`#${l.id}`}
+                $active={active === l.id}
+                aria-current={active === l.id ? 'true' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
+        </Links>
+
+        <Actions>
+          <IconButton
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          >
+            <Icon icon={theme === 'dark' ? FaSun : FaMoon} />
+          </IconButton>
+          <MenuButton
+            onClick={() => setOpen(o => !o)}
+            aria-expanded={open}
+            aria-controls="nav-links"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            <Icon icon={open ? HiX : HiOutlineMenuAlt4} />
+          </MenuButton>
+        </Actions>
+      </Bar>
     </Header>
   );
 };
 
-export default Navbar; 
+export default Navbar;

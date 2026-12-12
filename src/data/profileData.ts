@@ -271,7 +271,7 @@ export const profileData: ProfileData = {
     },
     {
       title: "Parcha (Invoice & Inventory System)",
-      link: "https://play.google.com/store/apps/details?id=com.myligh.parcha.parcha_app",
+      link: "https://play.google.com/store/apps/details?id=com.asyncapps.parcha.app",
       duration: "12 2024 – 01 2025",
       technologies: "Flutter (Riverpod), SQLite, IndexDB",
       description: [
@@ -281,7 +281,7 @@ export const profileData: ProfileData = {
         "Created custom PDF invoice generation with integrated UPI payment QR codes",
         "Built responsive UI with multiple themes and layout adaptations for different device sizes"
       ],
-      liveLink: "https://play.google.com/store/apps/details?id=com.myligh.parcha.parcha_app",
+      liveLink: "https://play.google.com/store/apps/details?id=com.asyncapps.parcha.app",
       platform: "Play Store"
     },
     {

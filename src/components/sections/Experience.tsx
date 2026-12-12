@@ -7,10 +7,12 @@ import { isYouTubeRole } from './YouTube';
 
 const Experience: React.FC = () => (
   <Section id="experience" title="Experience">
-    <EntryList>
+    <EntryList $variant="timeline">
       {profileData.experiences.filter(exp => !isYouTubeRole(exp.link)).map(exp => (
         <Entry
           key={exp.company + exp.position}
+          variant="timeline"
+          current={/present/i.test(exp.duration)}
           title={
             <>
               {exp.position},{' '}

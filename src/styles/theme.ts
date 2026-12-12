@@ -23,6 +23,19 @@ export const colors = {
   buttonPrimaryHover: 'var(--cds-button-primary-hover)',
   focus: 'var(--cds-focus)',
   supportSuccess: 'var(--cds-support-success)',
+  tagGrayBg: 'var(--cds-tag-background-gray)',
+  tagGray: 'var(--cds-tag-color-gray)',
+  tagBlueBg: 'var(--cds-tag-background-blue)',
+  tagBlue: 'var(--cds-tag-color-blue)',
+  shadow: 'var(--cds-shadow)',
+  heroGlow: 'var(--cds-hero-glow)',
+};
+
+/** Corner radius. Buttons stay square as in Carbon; tiles, images and tags are softened. */
+export const radius = {
+  tile: '8px',
+  image: '12px',
+  tag: '24px',
 };
 
 export const fonts = {

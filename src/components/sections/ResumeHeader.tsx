@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { FaEnvelope, FaPhone, FaLocationDot, FaLinkedin, FaGithub, FaYoutube, FaDownload, FaPrint } from 'react-icons/fa6';
-import { colors, type, spacing, media } from '../../styles/theme';
+import { colors, type, spacing, media, radius } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
 import { displayUrl } from '../../utils/text';
 import { Container } from '../common/Section';
@@ -10,7 +10,11 @@ import Icon from '../common/Icon';
 import portrait from '../../assets/images/logo_first.png';
 
 const Wrapper = styled.header`
-  padding: ${spacing.s10} 0 ${spacing.s09};
+  padding: ${spacing.s11} 0 ${spacing.s10};
+  background:
+    radial-gradient(60% 120% at 85% 0%, ${colors.heroGlow}, transparent 70%),
+    linear-gradient(${colors.background}, ${colors.layer});
+  border-bottom: 1px solid ${colors.borderSubtle};
 
   ${media.belowMd} { padding: ${spacing.s07} 0; }
   ${media.print} { padding: 0 0 10pt; }
@@ -28,10 +32,13 @@ const Top = styled.div`
 `;
 
 const Photo = styled.div`
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   flex-shrink: 0;
-  background: ${colors.layer};
+  background: ${colors.background};
+  border: 1px solid ${colors.borderSubtle};
+  border-radius: ${radius.image};
+  box-shadow: 0 8px 24px ${colors.shadow};
   overflow: hidden;
 
   img {
@@ -46,6 +53,9 @@ const Photo = styled.div`
 
 const Name = styled.h1`
   ${type.heading06}
+  font-size: clamp(2.25rem, 5vw, 3.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
   color: ${colors.textPrimary};
 
   ${media.belowMd} { font-size: 2rem; line-height: 2.5rem; }
@@ -55,16 +65,27 @@ const Name = styled.h1`
 const Role = styled.p`
   ${type.heading03}
   color: ${colors.textSecondary};
-  margin-top: ${spacing.s02};
+  margin-top: ${spacing.s03};
+
+  strong { font-weight: 600; color: ${colors.textPrimary}; }
 
   ${media.print} { font-size: 12pt; }
+`;
+
+const Sep = styled.span`
+  color: ${colors.borderStrong};
+  margin: 0 ${spacing.s03};
 `;
 
 const Status = styled.p`
   display: inline-flex;
   align-items: center;
   gap: ${spacing.s03};
-  margin-top: ${spacing.s04};
+  margin-top: ${spacing.s05};
+  padding: ${spacing.s02} ${spacing.s04};
+  border: 1px solid ${colors.borderSubtle};
+  border-radius: ${radius.tag};
+  background: ${colors.background};
   ${type.label01}
   color: ${colors.textSecondary};
 
@@ -127,7 +148,14 @@ const ResumeHeader: React.FC = () => {
           </Photo>
           <div>
             <Name>{p.name}</Name>
-            <Role>{p.role}</Role>
+            <Role>
+              {p.role.split(' · ').map((part, i) => (
+                <React.Fragment key={part}>
+                  {i > 0 && <Sep aria-hidden="true">/</Sep>}
+                  {i === 0 ? <strong>{part}</strong> : part}
+                </React.Fragment>
+              ))}
+            </Role>
             {p.openToWork && <Status className="no-print">Open to new opportunities</Status>}
           </div>
         </Top>

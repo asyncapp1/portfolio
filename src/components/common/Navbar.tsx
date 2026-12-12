@@ -20,7 +20,9 @@ const Header = styled.header`
   position: sticky;
   top: 0;
   z-index: ${zIndices.header};
-  background: ${colors.background};
+  background: color-mix(in srgb, var(--cds-background) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid ${colors.borderSubtle};
 `;
 

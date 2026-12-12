@@ -6,7 +6,7 @@ The site follows **IBM's Carbon Design System** (https://carbondesignsystem.com)
 
 1. **Content first.** Every job, project and skill is fully visible. Nothing is hidden behind clicks or scroll animations.
 2. **One accent colour.** Blue 60 (`#0f62fe`) is only used for links and buttons.
-3. **Square corners.** Carbon uses 0 border radius on buttons, images and containers.
+3. **Square buttons, soft surfaces.** Buttons and inputs keep Carbon's square corners. Project cards use 8px corners, the photo 12px, and tags are pills (`radius` in theme.ts).
 4. **Spacing from the scale only.** Use `spacing.s01`–`s12` (2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px). No other values.
 5. **Type from the scale only.** Use the `type.*` tokens; don't set a font size by hand.
 6. **It must print.** Every section has to look right in print preview (Ctrl/Cmd + P). Put `className="no-print"` on anything that is only useful on screen.
@@ -31,7 +31,11 @@ Fonts are IBM Plex Sans (300/400/600) and IBM Plex Mono (400).
 
 - Page width is Carbon's `lg` breakpoint (1056px), with 32px gutters (16px on phones).
 - Each section is a 2-column grid: the section name takes 4 of 16 columns (25%), the content takes the rest. Below 672px it becomes one column.
-- An **Entry** (`src/components/common/Entry.tsx`) is the building block for jobs, projects, the channel and degrees. It has a title, dates on the right, a subtitle, bullets and a "Stack:" line.
+- Section names stay in view while you scroll through a long section (sticky), marked by a short blue line.
+- An **Entry** (`src/components/common/Entry.tsx`) is the building block for jobs, projects, the channel and degrees. It has a title, dates on the right, a subtitle, bullets and tech tags. It has three variants:
+  - `timeline` (Experience): a vertical line with a dot per job; the current job's dot is blue.
+  - `tile` (Projects, YouTube): a gray card that lifts slightly on hover.
+  - `plain` (Education, Leadership).
 
 ## Components
 
@@ -41,3 +45,5 @@ Fonts are IBM Plex Sans (300/400/600) and IBM Plex Mono (400).
 | `Button` `$kind="primary"` | Primary button |
 | `Button` `$kind="tertiary"` | Tertiary button |
 | `Button` `$kind="ghost"` | Ghost button |
+| `Tag` | Tag (gray; blue for languages) |
+| `Entry` `variant="tile"` | Tile |

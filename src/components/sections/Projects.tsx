@@ -14,12 +14,13 @@ const Projects: React.FC = () => {
 
   return (
     <Section id="projects" title="Projects">
-      <EntryList>
+      <EntryList $variant="tile">
         {projects.map(p => {
           const url = p.liveLink || p.link;
           return (
             <Entry
               key={p.title}
+              variant="tile"
               title={
                 url ? (
                   <a href={url} target="_blank" rel="noopener noreferrer">

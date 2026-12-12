@@ -37,6 +37,25 @@ const Grid = styled.div`
 const Title = styled.h2`
   ${type.heading02}
   color: ${colors.textPrimary};
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: ${spacing.s03};
+
+  &::before {
+    content: '';
+    width: 12px;
+    height: 2px;
+    background: ${colors.interactive};
+  }
+
+  ${media.belowMd} { position: static; }
+  ${media.print} {
+    position: static;
+    &::before { display: none; }
+  }
 `;
 
 interface SectionProps {

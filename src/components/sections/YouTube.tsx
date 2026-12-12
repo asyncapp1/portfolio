@@ -91,8 +91,9 @@ const YouTube: React.FC = () => {
 
   return (
     <Section id="youtube" title="YouTube">
-      <EntryList>
+      <EntryList $variant="tile">
         <Entry
+          variant="tile"
           title={
             <a href={ch.url} target="_blank" rel="noopener noreferrer">
               {ch.name}, {role?.position ?? 'Creator'}

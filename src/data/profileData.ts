@@ -2,9 +2,9 @@ import { ProfileData } from './types';
 
 export const profileData: ProfileData = {
   name: "Navneet Prajapati",
-  role: "SDE 1 at Internshala · Flutter & Go developer",
+  role: "SDE 1 at Internshala · Full Stack Flutter Developer",
   about: [
-    "Software engineer with 4+ years of Flutter experience, currently SDE 1 at Internshala in Gurugram. I joined as an intern in February 2024 and was promoted to Associate Software Engineer and then SDE 1. Before that I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India.",
+    "Full Stack Flutter Developer with 3 years of experience (2.5 years full-time), currently SDE 1 at Internshala in Gurugram. I joined as an intern in February 2024 and was promoted to Associate Software Engineer and then SDE 1. Before that I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India.",
     "Outside work I publish Flutter apps on the Play Store, maintain the utility_flutter package on pub.dev, and teach Flutter and backend development on my YouTube channel, AsyncApp.",
   ],
   openToWork: true,

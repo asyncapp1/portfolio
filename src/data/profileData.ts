@@ -16,7 +16,7 @@ export const profileData: ProfileData = {
     storeUrl: "https://play.google.com/store/apps/details?id=com.backtotrip.app",
     text: "SaaS for tour operators: shareable, interactive trip links instead of PDF itineraries. As founder I built all of it myself: Python backend, Flutter app and web app, and the Next.js website.",
   },
-  location: "Bangalore, Karnataka",
+  location: "Gurugram, Haryana",
   phone: "+91 7271088606",
   email: "navneetprajapati26@gmail.com",
   linkedin: "https://www.linkedin.com/in/navneetprajapati26/",
@@ -84,7 +84,7 @@ export const profileData: ProfileData = {
       link: "https://www.backtotrip.com/",
       position: "Founder",
       duration: "Apr 2026 - Present",
-      location: "Bangalore, India",
+      location: "Gurugram, India",
       remote: true,
       description: [
         "Founded BackToTrip and built the whole product myself: the Python backend, the Flutter mobile and web apps, and the Next.js website.",

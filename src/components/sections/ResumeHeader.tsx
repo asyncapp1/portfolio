@@ -250,10 +250,10 @@ const ResumeHeader: React.FC = () => {
         </Contact>
 
         {p.spotlight && (
-          <Spotlight aria-label={`Now building: ${p.spotlight.name}`}>
+          <Spotlight aria-label={`Founder of ${p.spotlight.name}`}>
             <div>
               <SpotLabel>
-                Now building <span>Live</span>
+                Founder <span>Live</span>
               </SpotLabel>
               <SpotName>
                 <a href={p.spotlight.url} target="_blank" rel="noopener noreferrer">

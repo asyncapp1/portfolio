@@ -1,123 +1,74 @@
 import React, { useEffect, useState } from 'react';
-import styled, { css } from 'styled-components';
-import { FaMoon, FaSun } from 'react-icons/fa';
-import { HiOutlineMenuAlt4, HiX } from 'react-icons/hi';
-import { colors, fonts, radius, zIndices, maxWidth, media, spacing } from '../../styles/theme';
+import styled from 'styled-components';
+import { FaMoon, FaSun } from 'react-icons/fa6';
+import { colors, type, spacing, media, motion, zIndices } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
+import { Container } from './Section';
 import Icon from './Icon';
 import { ThemeMode } from './useTheme';
 
-const links = [
-  { id: 'about', label: 'About' },
+export const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'youtube', label: 'YouTube' },
   { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'education', label: 'Education' },
 ];
 
-const Header = styled.header<{ $scrolled: boolean }>`
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: ${zIndices.navigation};
-  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
-  border-bottom: 1px solid transparent;
-
-  ${p =>
-    p.$scrolled &&
-    css`
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: saturate(150%) blur(12px);
-      -webkit-backdrop-filter: saturate(150%) blur(12px);
-      border-bottom-color: ${colors.border};
-    `}
+/** Carbon UI shell header: 48px high, flat, with a bottom border. */
+const Header = styled.header`
+  position: sticky;
+  top: 0;
+  z-index: ${zIndices.header};
+  background: ${colors.background};
+  border-bottom: 1px solid ${colors.borderSubtle};
 `;
 
 const Bar = styled.nav`
-  max-width: ${maxWidth};
-  margin: 0 auto;
-  padding: 0 ${spacing.xl};
-  height: 68px;
+  height: 48px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: ${spacing.lg};
-
-  ${media.sm} { padding: 0 ${spacing.lg}; }
 `;
 
-const Brand = styled.a`
-  font-family: ${fonts.display};
-  font-size: 1.5rem;
-  line-height: 1;
-  color: ${colors.text};
-
-  span { color: ${colors.accent}; }
-`;
-
-const Links = styled.ul<{ $open: boolean }>`
+const Name = styled.a`
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-
-  ${media.md} {
-    position: fixed;
-    inset: 68px 0 auto 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: ${spacing.md} ${spacing.lg} ${spacing.xl};
-    background: ${colors.bg};
-    border-bottom: 1px solid ${colors.border};
-    transform: translateY(${p => (p.$open ? '0' : '-8px')});
-    opacity: ${p => (p.$open ? 1 : 0)};
-    pointer-events: ${p => (p.$open ? 'auto' : 'none')};
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
+  ${type.headingCompact01}
+  color: ${colors.textPrimary} !important;
+  text-decoration: none !important;
+  padding-right: ${spacing.s07};
 `;
 
-const NavLink = styled.a<{ $active: boolean }>`
-  display: block;
-  font-size: 0.9rem;
-  padding: 0.45rem 0.8rem;
-  border-radius: ${radius.full};
-  color: ${p => (p.$active ? colors.text : colors.muted)};
-  background: ${p => (p.$active ? colors.surface : 'transparent')};
-  transition: color 0.2s ease, background-color 0.2s ease;
+const Links = styled.ul`
+  display: flex;
+  flex: 1;
 
-  &:hover { color: ${colors.text}; }
-
-  ${media.md} {
-    font-size: 1.1rem;
-    padding: 0.85rem 0.25rem;
-    border-radius: 0;
-    background: none;
-    border-bottom: 1px solid ${colors.border};
-  }
+  ${media.belowMd} { display: none; }
 `;
 
-const Actions = styled.div`
+const Link = styled.a<{ $active: boolean }>`
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  padding: 0 ${spacing.s05};
+  ${type.bodyCompact01}
+  color: ${p => (p.$active ? colors.textPrimary : colors.textSecondary)} !important;
+  text-decoration: none !important;
+  box-shadow: inset 0 ${p => (p.$active ? '-3px' : '0')} 0 ${colors.interactive};
+  transition: background-color ${motion.fast}, color ${motion.fast};
+
+  &:hover { background: ${colors.layerHover}; color: ${colors.textPrimary} !important; }
 `;
 
-const IconButton = styled.button`
-  width: 40px;
-  height: 40px;
+const ThemeButton = styled.button`
+  width: 48px;
   display: grid;
   place-items: center;
-  border-radius: ${radius.full};
-  color: ${colors.muted};
-  transition: color 0.2s ease, background-color 0.2s ease;
+  color: ${colors.textSecondary};
+  transition: background-color ${motion.fast};
 
-  &:hover { color: ${colors.text}; background: ${colors.surface}; }
-`;
-
-const MenuButton = styled(IconButton)`
-  display: none;
-  font-size: 1.4rem;
-  ${media.md} { display: grid; }
+  &:hover { background: ${colors.layerHover}; color: ${colors.textPrimary}; }
 `;
 
 interface NavbarProps {
@@ -126,83 +77,41 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Highlight the section in the middle of the viewport.
-  useEffect(() => {
-    const sections = links
-      .map(l => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => !!el);
+    const els = sections.map(s => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
+      entries => entries.forEach(e => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-40% 0px -55% 0px' }
     );
-    sections.forEach(s => observer.observe(s));
+    els.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  const [first, last] = profileData.name.split(' ');
-
   return (
-    <Header $scrolled={scrolled || open}>
-      <Bar aria-label="Main">
-        <Brand href="#top" onClick={() => setOpen(false)}>
-          {first}
-          {last && <span>.</span>}
-        </Brand>
-
-        <Links id="nav-links" $open={open}>
-          {links.map(l => (
-            <li key={l.id}>
-              <NavLink
-                href={`#${l.id}`}
-                $active={active === l.id}
-                aria-current={active === l.id ? 'true' : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </NavLink>
-            </li>
-          ))}
-        </Links>
-
-        <Actions>
-          <IconButton
+    <Header className="no-print">
+      <Container>
+        <Bar aria-label="Sections">
+          <Name href="#top">{profileData.name}</Name>
+          <Links>
+            {sections.map(s => (
+              <li key={s.id}>
+                <Link href={`#${s.id}`} $active={active === s.id} aria-current={active === s.id ? 'true' : undefined}>
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+          </Links>
+          <ThemeButton
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
           >
-            <Icon icon={theme === 'dark' ? FaSun : FaMoon} />
-          </IconButton>
-          <MenuButton
-            onClick={() => setOpen(o => !o)}
-            aria-expanded={open}
-            aria-controls="nav-links"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-          >
-            <Icon icon={open ? HiX : HiOutlineMenuAlt4} />
-          </MenuButton>
-        </Actions>
-      </Bar>
+            <Icon icon={theme === 'dark' ? FaSun : FaMoon} size={16} />
+          </ThemeButton>
+        </Bar>
+      </Container>
     </Header>
   );
 };

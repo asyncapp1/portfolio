@@ -2,13 +2,10 @@ import { ProfileData } from './types';
 
 export const profileData: ProfileData = {
   name: "Navneet Prajapati",
-  role: "Full Stack Developer",
-  tagline:
-    "I build cross-platform apps in Flutter and the Go and Node.js backends behind them, and I teach it on YouTube.",
+  role: "SDE 1 at Internshala · Flutter & Go developer",
   about: [
-    "I'm an SDE 1 at Internshala in Gurugram, working across the stack with a focus on Flutter on the front end and Go on the back end. I like owning a feature end to end: the architecture, the UI that has to feel right on every screen size, and the API that keeps it fast.",
-    "Since 2022 I've shipped products for startups in India, the Netherlands and Canada, published apps on the Play Store and a package on pub.dev, and run AsyncApp, a YouTube channel about Flutter and full-stack development.",
-    "I care about clean architecture, offline-first apps, and code the next developer can read without a guide.",
+    "Software engineer with 4+ years of Flutter experience, currently SDE 1 at Internshala in Gurugram. I joined as an intern in February 2024 and was promoted to Associate Software Engineer and then SDE 1. Before that I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India.",
+    "Outside work I publish Flutter apps on the Play Store, maintain the utility_flutter package on pub.dev, and teach Flutter and backend development on my YouTube channel, AsyncApp.",
   ],
   openToWork: true,
   location: "Gurugram, Haryana",

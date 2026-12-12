@@ -1,36 +1,47 @@
 import { createGlobalStyle } from 'styled-components';
-import { colors, fonts, media } from './theme';
+import { colors, fonts, type, media } from './theme';
 
 const GlobalStyles = createGlobalStyle`
-  /* Warm ink and paper, with the brick red from the illustrations as the one accent. */
-  :root, [data-theme='dark'] {
-    --bg: #12110f;
-    --surface: #1b1a17;
-    --surface-hover: #23211d;
-    --border: #2e2b26;
-    --text: #efe9df;
-    --muted: #a8a093;
-    --subtle: #7a7368;
-    --accent: #e8684f;
-    --accent-soft: rgba(232, 104, 79, 0.12);
-    --on-accent: #1a0d09;
-    --success: #7fc28a;
-    color-scheme: dark;
+  /* Carbon White theme (default) */
+  :root, [data-theme='light'] {
+    --cds-background: #ffffff;
+    --cds-layer-01: #f4f4f4;
+    --cds-layer-hover-01: #e8e8e8;
+    --cds-border-subtle-01: #e0e0e0;
+    --cds-border-strong-01: #8d8d8d;
+    --cds-text-primary: #161616;
+    --cds-text-secondary: #525252;
+    --cds-text-helper: #6f6f6f;
+    --cds-text-on-color: #ffffff;
+    --cds-link-primary: #0f62fe;
+    --cds-link-primary-hover: #0043ce;
+    --cds-interactive: #0f62fe;
+    --cds-button-primary: #0f62fe;
+    --cds-button-primary-hover: #0050e6;
+    --cds-focus: #0f62fe;
+    --cds-support-success: #24a148;
+    color-scheme: light;
   }
 
-  [data-theme='light'] {
-    --bg: #f6f1e8;
-    --surface: #fffdf8;
-    --surface-hover: #f1ebe0;
-    --border: #e2d9ca;
-    --text: #1d1b18;
-    --muted: #5e574d;
-    --subtle: #8a8174;
-    --accent: #b8402b;
-    --accent-soft: rgba(184, 64, 43, 0.09);
-    --on-accent: #fffaf3;
-    --success: #2f7d43;
-    color-scheme: light;
+  /* Carbon Gray 100 theme */
+  [data-theme='dark'] {
+    --cds-background: #161616;
+    --cds-layer-01: #262626;
+    --cds-layer-hover-01: #333333;
+    --cds-border-subtle-01: #393939;
+    --cds-border-strong-01: #6f6f6f;
+    --cds-text-primary: #f4f4f4;
+    --cds-text-secondary: #c6c6c6;
+    --cds-text-helper: #a8a8a8;
+    --cds-text-on-color: #ffffff;
+    --cds-link-primary: #78a9ff;
+    --cds-link-primary-hover: #a6c8ff;
+    --cds-interactive: #4589ff;
+    --cds-button-primary: #0f62fe;
+    --cds-button-primary-hover: #0050e6;
+    --cds-focus: #ffffff;
+    --cds-support-success: #42be65;
+    color-scheme: dark;
   }
 
   *, *::before, *::after {
@@ -41,19 +52,17 @@ const GlobalStyles = createGlobalStyle`
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 64px;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    font-family: ${fonts.body};
-    font-size: 16px;
-    line-height: 1.65;
-    background: ${colors.bg};
-    color: ${colors.text};
+    font-family: ${fonts.sans};
+    ${type.body02}
+    background: ${colors.background};
+    color: ${colors.textPrimary};
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   #root {
@@ -65,18 +74,16 @@ const GlobalStyles = createGlobalStyle`
   main { flex: 1; }
 
   a {
-    color: inherit;
+    color: ${colors.linkPrimary};
     text-decoration: none;
-  }
 
-  h1, h2, h3, h4 {
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    &:hover {
+      color: ${colors.linkHover};
+      text-decoration: underline;
+    }
   }
 
   ul, ol { list-style: none; }
-
   img { max-width: 100%; display: block; }
 
   button, input, textarea {
@@ -90,27 +97,34 @@ const GlobalStyles = createGlobalStyle`
     background: none;
   }
 
-  ::selection {
-    background: ${colors.accent};
-    color: ${colors.onAccent};
-  }
-
+  /* Carbon focus: a 2px inset outline. */
   :focus-visible {
-    outline: 2px solid ${colors.accent};
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid ${colors.focus};
+    outline-offset: -2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 
-  ${media.md} {
-    body { font-size: 15px; }
+  /* Printing (or "Save as PDF") produces a clean one-column resume. */
+  ${media.print} {
+    :root, [data-theme] {
+      --cds-background: #ffffff;
+      --cds-text-primary: #000000;
+      --cds-text-secondary: #333333;
+      --cds-text-helper: #555555;
+      --cds-border-subtle-01: #cccccc;
+      --cds-link-primary: #000000;
+    }
+
+    @page { margin: 14mm 14mm; }
+
+    html { scroll-padding-top: 0; }
+    body { font-size: 10.5pt; line-height: 1.4; }
+    a { text-decoration: none; }
+    .no-print { display: none !important; }
   }
 `;
 

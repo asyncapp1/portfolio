@@ -1,68 +1,48 @@
 import React from 'react';
 import styled from 'styled-components';
-import { colors, fonts, spacing, media } from '../../styles/theme';
+import { colors, type, spacing, media } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
 import Section from '../common/Section';
-import Reveal from '../common/Reveal';
-import { Tags, Tag } from '../common/Tags';
 
-const Rows = styled.dl`
-  border-top: 1px solid ${colors.border};
-`;
-
-const Row = styled.div`
+/** Label / value rows, like the skills block of a printed resume. */
+const List = styled.dl`
   display: grid;
-  grid-template-columns: 14rem 1fr;
-  gap: ${spacing.lg};
-  padding: ${spacing.xl} 0;
-  border-bottom: 1px solid ${colors.border};
+  grid-template-columns: 11rem 1fr;
+  gap: ${spacing.s05} ${spacing.s06};
 
   dt {
-    font-family: ${fonts.display};
-    font-size: 1.6rem;
-    line-height: 1.1;
-    color: ${colors.text};
+    ${type.headingCompact01}
+    color: ${colors.textPrimary};
+    padding-top: 1px;
   }
 
-  ${media.md} {
+  dd {
+    ${type.body01}
+    color: ${colors.textSecondary};
+  }
+
+  ${media.belowMd} {
     grid-template-columns: 1fr;
-    gap: ${spacing.md};
+    gap: ${spacing.s02};
+    dd { margin-bottom: ${spacing.s04}; }
   }
+
+  ${media.print} { gap: 4pt 12pt; grid-template-columns: 9rem 1fr; }
 `;
 
-const SkillTag = styled(Tag)`
-  font-family: ${fonts.body};
-  font-size: 0.88rem;
-  padding: 0.5rem 0.85rem;
-  color: ${colors.text};
-`;
-
-const Skills: React.FC = () => {
-  const groups = [
-    ...profileData.technicalSkills.map(s => ({ title: s.category.replace('/', ' & '), items: s.items })),
-    { title: 'Coursework', items: profileData.coursework },
-  ];
-
-  return (
-    <Section id="skills" eyebrow="05 · Skills" title={<>The <em>toolbox</em>.</>}>
-      <Reveal>
-        <Rows>
-          {groups.map(g => (
-            <Row key={g.title}>
-              <dt>{g.title}</dt>
-              <dd>
-                <Tags>
-                  {g.items.map(item => (
-                    <SkillTag key={item}>{item}</SkillTag>
-                  ))}
-                </Tags>
-              </dd>
-            </Row>
-          ))}
-        </Rows>
-      </Reveal>
-    </Section>
-  );
-};
+const Skills: React.FC = () => (
+  <Section id="skills" title="Skills">
+    <List>
+      {profileData.technicalSkills.map(s => (
+        <React.Fragment key={s.category}>
+          <dt>{s.category.replace('/', ' & ')}</dt>
+          <dd>{s.items.join(', ')}</dd>
+        </React.Fragment>
+      ))}
+      <dt>Coursework</dt>
+      <dd>{profileData.coursework.join(', ')}</dd>
+    </List>
+  </Section>
+);
 
 export default Skills;

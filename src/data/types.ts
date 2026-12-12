@@ -67,13 +67,11 @@ export interface YouTubeChannel {
 
 export interface ProfileData {
   name: string;
-  /** Headline role shown in the hero. */
+  /** Line under the name at the top of the page. */
   role: string;
-  /** One or two sentences under the name in the hero. */
-  tagline: string;
-  /** Paragraphs for the About section. */
+  /** Paragraphs for the Summary section. */
   about: string[];
-  /** Shows the "Open to opportunities" badge in the hero. */
+  /** Shows "Open to new opportunities" under the name. */
   openToWork: boolean;
   location: string;
   phone: string;

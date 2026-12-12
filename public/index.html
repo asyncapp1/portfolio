@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Navneet Prajapati · Full Stack Developer (Flutter &amp; Go)</title>
+    <title>Navneet Prajapati · Resume · SDE 1, Flutter &amp; Go</title>
     <meta
       name="description"
       content="Navneet Prajapati is a Full Stack Developer in Gurugram building cross-platform Flutter apps and Go / Node.js backends. Projects, experience and contact."
     />
     <meta name="author" content="Navneet Prajapati" />
     <link rel="canonical" href="https://navneet.asyncapps.com/" />
-    <meta name="theme-color" content="#12110f" />
+    <meta name="theme-color" content="#ffffff" />
 
     <!-- Social previews -->
     <meta property="og:type" content="website" />
@@ -31,14 +31,10 @@
     <meta name="apple-mobile-web-app-title" content="Navneet" />
     <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
 
-    <!-- Set the saved theme before first paint so there is no flash -->
+    <!-- Apply a saved dark-theme choice before first paint -->
     <script>
       try {
-        var t = localStorage.getItem('theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
-        document.documentElement.dataset.theme = t;
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch (e) {}
     </script>
 
@@ -46,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap"
       rel="stylesheet"
     />
 
@@ -56,7 +52,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Navneet Prajapati",
-        "jobTitle": "Full Stack Developer",
+        "jobTitle": "SDE 1",
+        "worksFor": { "@type": "Organization", "name": "Internshala" },
         "url": "https://navneet.asyncapps.com/",
         "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
         "sameAs": [

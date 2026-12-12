@@ -1,21 +1,21 @@
 import React from 'react';
-import Hero from '../components/sections/Hero';
-import About from '../components/sections/About';
+import ResumeHeader from '../components/sections/ResumeHeader';
+import Summary from '../components/sections/Summary';
 import Experience from '../components/sections/Experience';
 import Projects from '../components/sections/Projects';
 import YouTube from '../components/sections/YouTube';
 import Skills from '../components/sections/Skills';
-import Contact from '../components/sections/Contact';
+import Education from '../components/sections/Education';
 
 const Home: React.FC = () => (
   <>
-    <Hero />
-    <About />
+    <ResumeHeader />
+    <Summary />
     <Experience />
     <Projects />
     <YouTube />
     <Skills />
-    <Contact />
+    <Education />
   </>
 );
 

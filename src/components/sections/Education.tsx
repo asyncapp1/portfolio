@@ -19,10 +19,10 @@ const Education: React.FC = () => (
       </EntryList>
     </Section>
 
-    {profileData.extracurricular.length > 0 && (
-      <Section id="leadership" title="Leadership">
+    {profileData.achievements.length > 0 && (
+      <Section id="achievements" title="Achievements">
         <EntryList>
-          {profileData.extracurricular.map(x => (
+          {profileData.achievements.map(x => (
             <Entry key={x.title} title={x.title} bullets={[x.description]} />
           ))}
         </EntryList>

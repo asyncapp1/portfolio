@@ -30,13 +30,15 @@ export interface Project {
   description: string[];
   /** Where people can try it (store page, website, package page). */
   liveLink?: string;
-  /** Featured projects get a large card at the top of the section. */
+  /** Optional second link, e.g. the Play Store page next to a website. */
+  storeLink?: string;
+  /** Featured projects are listed first. */
   featured?: boolean;
   /** Short label shown on the card, e.g. "Play Store", "pub.dev". */
   platform?: string;
 }
 
-export interface Extracurricular {
+export interface Achievement {
   title: string;
   description: string;
 }
@@ -87,5 +89,5 @@ export interface ProfileData {
   experiences: Experience[];
   youtubeChannel: YouTubeChannel;
   projects: Project[];
-  extracurricular: Extracurricular[];
+  achievements: Achievement[];
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import { FaEnvelope, FaPhone, FaLocationDot, FaLinkedin, FaGithub, FaYoutube, FaDownload, FaPrint } from 'react-icons/fa6';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { FaGooglePlay, FaEnvelope, FaPhone, FaLocationDot, FaLinkedin, FaGithub, FaYoutube, FaDownload, FaPrint } from 'react-icons/fa6';
 import { colors, type, spacing, media, radius } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
 import { displayUrl } from '../../utils/text';
@@ -121,6 +122,79 @@ const Contact = styled.ul`
   }
 `;
 
+const Spotlight = styled.aside`
+  margin-top: ${spacing.s07};
+  padding: ${spacing.s06};
+  background: ${colors.background};
+  border: 1px solid ${colors.borderSubtle};
+  border-left: 3px solid ${colors.interactive};
+  border-radius: ${radius.tile};
+  box-shadow: 0 8px 24px ${colors.shadow};
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: ${spacing.s05} ${spacing.s07};
+  align-items: center;
+  max-width: 880px;
+
+  ${media.belowMd} {
+    grid-template-columns: 1fr;
+    padding: ${spacing.s05};
+  }
+
+  ${media.print} {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin-top: 8pt;
+    display: block;
+  }
+`;
+
+const SpotLabel = styled.p`
+  display: flex;
+  align-items: center;
+  gap: ${spacing.s03};
+  ${type.label01}
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: ${colors.interactive};
+  margin-bottom: ${spacing.s03};
+
+  span {
+    padding: 1px ${spacing.s03};
+    border-radius: ${radius.tag};
+    background: ${colors.tagBlueBg};
+    color: ${colors.tagBlue};
+    text-transform: none;
+    letter-spacing: 0.32px;
+  }
+`;
+
+const SpotName = styled.h2`
+  ${type.heading03}
+  font-weight: 600;
+  color: ${colors.textPrimary};
+
+  a { color: inherit; }
+  a:hover { color: ${colors.linkPrimary}; }
+`;
+
+const SpotText = styled.p`
+  ${type.body01}
+  color: ${colors.textSecondary};
+  margin-top: ${spacing.s02};
+  max-width: 60ch;
+`;
+
+const SpotLinks = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${spacing.s03};
+
+  ${media.belowMd} { flex-direction: row; flex-wrap: wrap; }
+  ${media.print} { flex-direction: row; margin-top: 4pt; }
+`;
+
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -174,6 +248,32 @@ const ResumeHeader: React.FC = () => {
             </li>
           ))}
         </Contact>
+
+        {p.spotlight && (
+          <Spotlight aria-label={`Now building: ${p.spotlight.name}`}>
+            <div>
+              <SpotLabel>
+                Now building <span>Live</span>
+              </SpotLabel>
+              <SpotName>
+                <a href={p.spotlight.url} target="_blank" rel="noopener noreferrer">
+                  {p.spotlight.name}
+                </a>
+              </SpotName>
+              <SpotText>{p.spotlight.text}</SpotText>
+            </div>
+            <SpotLinks>
+              <Button as="a" href={p.spotlight.url} target="_blank" rel="noopener noreferrer" $size="sm">
+                {displayUrl(p.spotlight.url)} <Icon icon={FiArrowUpRight} size={14} />
+              </Button>
+              {p.spotlight.storeUrl && (
+                <Button as="a" href={p.spotlight.storeUrl} target="_blank" rel="noopener noreferrer" $kind="tertiary" $size="sm">
+                  <Icon icon={FaGooglePlay} size={12} /> Get it on Google Play
+                </Button>
+              )}
+            </SpotLinks>
+          </Spotlight>
+        )}
 
         <Actions className="no-print">
           <Button as="a" href={p.resume} target="_blank" rel="noopener noreferrer">

@@ -73,6 +73,13 @@ export interface ProfileData {
   role: string;
   /** Paragraphs for the Summary section. */
   about: string[];
+  /** A product to highlight at the top of the page. */
+  spotlight?: {
+    name: string;
+    url: string;
+    storeUrl?: string;
+    text: string;
+  };
   /** Shows "Open to new opportunities" under the name. */
   openToWork: boolean;
   location: string;

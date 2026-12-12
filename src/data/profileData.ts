@@ -6,9 +6,16 @@ export const profileData: ProfileData = {
   role: "SDE 1 at Internshala · Full Stack Flutter Developer",
   about: [
     "Full Stack Flutter Developer with 3 years of experience (2.5 years full-time) building Android and iOS apps with Riverpod, BLoC and Clean Architecture. At Internshala I built the iOS Flutter app from the ground up and integrated Flutter into the native Android app using Add-to-App.",
-    "Outside work I'm building BackToTrip, a SaaS for tour operators, and I've published 80+ tech videos on my YouTube channel, AsyncApp.",
+    "I also build my own products. BackToTrip (backtotrip.com) is a SaaS for tour operators that I built entirely by myself: backend, web app, website and Android app. It's live, with the app on Google Play.",
+    "Before Internshala I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India, published apps and a package on pub.dev, and I've made 80+ tech videos on my YouTube channel, AsyncApp.",
   ],
   openToWork: true,
+  spotlight: {
+    name: "BackToTrip",
+    url: "https://www.backtotrip.com/",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.backtotrip.app",
+    text: "SaaS for tour operators: shareable, interactive trip links instead of PDF itineraries. I built all of it myself: backend, web app, website and Android app.",
+  },
   location: "Bangalore, Karnataka",
   phone: "+91 7271088606",
   email: "navneetprajapati26@gmail.com",
@@ -36,15 +43,19 @@ export const profileData: ProfileData = {
   coursework: [
     "Data Structures & Algorithms",
     "Mobile App Development",
+    "UI/UX Design Principles",
     "Software Architecture",
+    "REST API Development",
+    "Cross-platform Development",
+    "State Management Patterns",
     "Database Systems"
   ],
 
   technicalSkills: [
-    { category: "Languages", items: ["Dart", "Kotlin", "Java", "Swift", "Go", "JavaScript"] },
+    { category: "Languages", items: ["Dart", "Kotlin", "Java", "Swift", "Go", "JavaScript", "Python"] },
     {
       category: "Flutter",
-      items: ["Riverpod", "BLoC/Cubit", "Provider", "GoRouter", "Dio", "Platform Channels", "Add-to-App", "CustomPainter", "Responsive UI", "Isolates", "DevTools Profiling"]
+      items: ["Riverpod", "BLoC/Cubit", "Provider", "GetX", "GoRouter", "Dio", "Platform Channels", "Add-to-App", "CustomPainter", "Animations", "Responsive UI", "Isolates", "DevTools Profiling"]
     },
     {
       category: "Android",
@@ -53,7 +64,7 @@ export const profileData: ProfileData = {
     { category: "iOS", items: ["SwiftUI", "UIKit", "Xcode", "CocoaPods", "TestFlight"] },
     {
       category: "Backend",
-      items: ["Go (Gin, GORM)", "Node.js", "Express.js", "PostgreSQL", "MongoDB", "Firebase", "AWS (Lambda, Cognito, API Gateway, S3)"]
+      items: ["Go", "Gin", "GORM", "Node.js", "Express.js", "PostgreSQL", "MySQL", "MongoDB", "DynamoDB", "Firebase", "AWS (Lambda, Cognito, API Gateway, S3)", "Serverless Framework"]
     },
     {
       category: "Data & Architecture",
@@ -61,11 +72,27 @@ export const profileData: ProfileData = {
     },
     {
       category: "Tools & Release",
-      items: ["Git", "GitHub Actions (CI/CD)", "Firebase", "Crashlytics", "Play Store", "Claude Code", "Cursor", "MCP"]
-    }
+      items: ["Git", "GitHub", "GitHub Actions (CI/CD)", "Linux", "Firebase", "Crashlytics", "Play Store", "Claude Code", "Cursor", "MCP"]
+    },
+    { category: "Developer Tools", items: ["Android Studio", "VS Code", "GoLand", "IntelliJ", "Xcode"] }
   ],
 
   experiences: [
+    {
+      company: "BackToTrip",
+      link: "https://www.backtotrip.com/",
+      position: "Builder & Full Stack Developer (own product)",
+      duration: "Apr 2026 - Present",
+      location: "Bangalore, India",
+      remote: true,
+      description: [
+        "Designed and built BackToTrip on my own, end to end: the backend, the web app, the marketing website and the Android app.",
+        "SaaS for tour operators that replaces PDF itineraries with shareable, interactive trip links their customers open on any device.",
+        "Role-based access for operator teams and a lead pipeline to track enquiries from first contact to booking.",
+        "Shipped to production: the website is live at backtotrip.com and the app is live on Google Play."
+      ],
+      technologies: "Flutter, Riverpod"
+    },
     {
       company: "Internshala",
       link: "https://internshala.com/",
@@ -85,15 +112,17 @@ export const profileData: ProfileData = {
       duration: "Aug 2024 - Apr 2026",
       location: "Gurugram, India",
       description: [
-        "Architected the iOS Flutter app from the ground up using Riverpod and Clean Architecture, reducing feature delivery time by 30% while scaling to 5M+ users.",
+        "Architected the iOS Flutter app from the ground up using Riverpod and Clean Architecture (Repository Pattern, Use Cases, Domain-Driven Design), reducing feature delivery time by 30% while scaling to 5M+ users.",
         "Architected a reusable Flutter module with Add-to-App for the training platform, eliminating 90% code duplication across Java Android and Flutter codebases.",
         "Migrated a major native Android module to MVP, making it testable and 28% faster to update.",
         "Built a reusable UI component library adopted across 5 major modules, cutting duplicate UI code by 47%.",
         "Designed offline-first background sync with Sqflite and a centralized Dio cookie manager, reducing app load time by 25%.",
+        "Created a background API calling system with retry mechanisms.",
+        "Implemented a complex purchase flow with proper state handling and error recovery.",
         "Improved app stability from 77% to 96% through Crashlytics-driven monitoring and fixes.",
         "Integrated MoEngage and Firebase push and in-app notifications, increasing user engagement by 22%."
       ],
-      technologies: "Flutter, Riverpod, Clean Architecture, Add-to-App, Java, Sqflite, Dio, Crashlytics, MoEngage"
+      technologies: "Flutter, Riverpod, Clean Architecture, Add-to-App, Java, Sqflite, Dio, Crashlytics, MoEngage, iOS Development, REST APIs"
     },
     {
       company: "Internshala",
@@ -102,46 +131,85 @@ export const profileData: ProfileData = {
       duration: "Feb 2024 - Aug 2024",
       location: "Gurugram, India",
       description: [
-        "Shipped Flutter screens and reusable Riverpod widgets through Git-based workflows and code reviews."
+        "Shipped Flutter screens and reusable Riverpod widgets through Git-based workflows and code reviews.",
+        "Promoted to a full-time role on the strength of my Flutter work."
       ],
       technologies: "Flutter, Riverpod, Git"
     },
     {
       company: "Visario",
-      link: "https://play.google.com/store/apps/details?id=com.visaero.app",
-      position: "App Developer",
+      link: "https://www.myvisario.com/",
+      position: "App Developer (Full Stack)",
       duration: "Sep 2023 - Feb 2024",
       location: "Amsterdam, Netherlands",
       remote: true,
       description: [
-        "Developed the Flutter app for a visa automation platform serving 5.4K+ production users.",
-        "Integrated the Razorpay payment gateway, including payment flows and transaction handling."
+        "Developed the Flutter app for a visa automation platform serving 5.4K+ production users, with a Go backend.",
+        "Implemented a multi-step onboarding flow with form validation, image uploads and document processing.",
+        "Built responsive, adaptive UI that works across mobile, tablet and web.",
+        "Integrated the Razorpay payment gateway, including payment flows, transaction handling and receipt generation.",
+        "Used Riverpod for state management, keeping UI and business logic cleanly separated."
       ],
-      technologies: "Flutter, Riverpod, Razorpay"
+      technologies: "Flutter (Riverpod), Go, AWS (Cognito, Lambda, API Gateway, DynamoDB, S3), RESTful APIs, Razorpay"
     },
     {
       company: "Subspace",
-      link: "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
+      link: "https://subspace.money/",
       position: "SDE Intern",
       duration: "Jan 2023 - Sep 2023",
       location: "Bengaluru, India",
       remote: true,
       description: [
-        "Built features for a 100K+ user app with BLoC and GraphQL, developing 10+ reusable components and optimizing queries and caching."
+        "Built features for a 100K+ user app with BLoC and GraphQL, developing 10+ reusable components and optimizing queries and caching.",
+        "Created complex UI animations and transitions.",
+        "Optimized app performance through widget rebuild optimization and memory management."
       ],
-      technologies: "Flutter, BLoC, GraphQL"
+      technologies: "Flutter (Bloc), Flutter Animation, GraphQL, Node.js"
     },
     {
       company: "AsyncApp",
       link: "https://www.youtube.com/@asyncapp",
-      position: "YouTube Creator",
+      position: "Flutter and Full-Stack Educator",
       duration: "Feb 2023 - Present",
       location: "YouTube",
       remote: true,
       description: [
-        "Created 80+ full-length tech videos, including Flutter tutorials."
+        "Created 80+ full-length tech videos, including Flutter tutorials.",
+        "Teach Flutter state management, app architecture, animations, custom painters and complex widgets.",
+        "Tutorial series on connecting Flutter to Go and Node.js backends.",
+        "Cover deployment and cloud integration with AWS and Firebase."
       ],
-      technologies: "Flutter, Dart"
+      technologies: "Flutter, Go, Node.js, AWS, Firebase"
+    },
+    {
+      company: "GradClabs",
+      link: "https://gradclubs.app/",
+      position: "Flutter Developer Internship",
+      duration: "Jun 2023 - Aug 2023",
+      location: "Canada",
+      remote: true,
+      description: [
+        "Developed responsive Flutter web application with adaptive layouts for different screen sizes",
+        "Implemented complete chatbot system with natural language processing integration",
+        "Created WhatsApp automation system for user notifications and engagement",
+        "Built and deployed application using Firebase for authentication, database, and hosting"
+      ],
+      technologies: "Flutter (Provider), Node.js, AWS (EC2), Firebase (Functions, Hosting, Storage)"
+    },
+    {
+      company: "Sofodel",
+      link: "https://www.sofodel.com/",
+      position: "Flutter Developer Internship",
+      duration: "Oct 2022 - Jun 2023",
+      location: "Delhi, India",
+      remote: true,
+      description: [
+        "Designed and implemented UI components following material design guidelines",
+        "Built responsive layouts that adapt to different screen sizes and orientations",
+        "Collaborated in cross-functional teams for application development and deployment",
+        "Utilized Provider and GetX state management solutions for various applications"
+      ],
+      technologies: "Flutter (Provider, GetX), Node.js, RESTful APIs"
     }
   ],
 
@@ -149,8 +217,9 @@ export const profileData: ProfileData = {
     name: "AsyncApp",
     handle: "@asyncapp",
     url: "https://www.youtube.com/@asyncapp",
-    description: "80+ full-length tech videos, including Flutter tutorials.",
-    topics: ["Flutter", "Dart", "App development"],
+    description:
+      "80+ full-length tech videos: Flutter tutorials, state management, app architecture, animations, and connecting Flutter to Go and Node.js backends on AWS and Firebase.",
+    topics: ["Flutter", "State management", "App architecture", "Animations", "Go", "Node.js", "AWS", "Firebase"],
     subscribers: "",
     // Add videos here. Only the id (or full YouTube link) and title are required.
     // Example: { id: "https://youtu.be/abcDEF12345", title: "Riverpod in 20 minutes", published: "Mar 2025", views: "12K views" },
@@ -164,12 +233,15 @@ export const profileData: ProfileData = {
       duration: "Apr 2026 - Present",
       technologies: "Flutter, Riverpod",
       description: [
+        "My own product, built solo end to end: backend, web app, marketing website and Android app.",
         "SaaS for tour operators that replaces PDF itineraries with shareable, interactive trip links.",
-        "Role-based access and a lead pipeline for the operator's team; live on the Play Store."
+        "Role-based access for operator teams and a lead pipeline to track enquiries.",
+        "Live in production: backtotrip.com and the app on Google Play."
       ],
       liveLink: "https://www.backtotrip.com/",
       storeLink: "https://play.google.com/store/apps/details?id=com.backtotrip.app",
       featured: true,
+      platform: "Live"
     },
     {
       title: "WiFi Mirror",
@@ -181,6 +253,20 @@ export const profileData: ProfileData = {
       ],
       liveLink: "https://navneetprajapati26.github.io/wifi-mirror/",
       featured: true
+    },
+    {
+      title: "Restaurant Management Suite",
+      link: "",
+      duration: "Present",
+      technologies: "Go (GIN, GORM), PostgreSQL, Flutter, React",
+      description: [
+        "Developing Flutter admin dashboard with complex UI components and real-time data visualization",
+        "Implementing advanced state management for multi-outlet management with Riverpod",
+        "Building responsive UIs that adapt to mobile, tablet, and desktop form factors",
+        "Creating custom Flutter widgets for tableside ordering and menu management",
+        "Integrating with RESTful API backend built with Go for real-time data synchronization"
+      ],
+      platform: "In progress"
     },
     {
       title: "Parcha (Invoice & Inventory System)",

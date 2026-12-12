@@ -13,6 +13,7 @@ export const sections = [
   { id: 'youtube', label: 'YouTube' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
+  { id: 'achievements', label: 'Achievements' },
 ];
 
 /** Carbon UI shell header: 48px high, flat, with a bottom border. */
@@ -49,6 +50,43 @@ const Links = styled.ul`
   ${media.belowMd} { display: none; }
 `;
 
+/** On phones the section links move to a second row that scrolls sideways. */
+const MobileLinks = styled.ul`
+  display: none;
+
+  ${media.belowMd} {
+    display: flex;
+    height: 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid ${colors.borderSubtle};
+    margin: 0 -${spacing.s05};
+    padding: 0 ${spacing.s03};
+
+    &::-webkit-scrollbar { display: none; }
+  }
+`;
+
+const Right = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${spacing.s02};
+`;
+
+const EmailButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 ${spacing.s05};
+  ${type.bodyCompact01}
+  background: ${colors.buttonPrimary};
+  color: ${colors.textOnColor} !important;
+  text-decoration: none !important;
+  transition: background-color ${motion.fast};
+
+  &:hover { background: ${colors.buttonPrimaryHover}; }
+`;
+
 const Link = styled.a<{ $active: boolean }>`
   height: 100%;
   display: flex;
@@ -65,6 +103,7 @@ const Link = styled.a<{ $active: boolean }>`
 
 const ThemeButton = styled.button`
   width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
   color: ${colors.textSecondary};
@@ -81,6 +120,15 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
   const [active, setActive] = useState('');
 
+  const renderLinks = () =>
+    sections.map(s => (
+      <li key={s.id}>
+        <Link href={`#${s.id}`} $active={active === s.id} aria-current={active === s.id ? 'true' : undefined}>
+          {s.label}
+        </Link>
+      </li>
+    ));
+
   useEffect(() => {
     const els = sections.map(s => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
     const observer = new IntersectionObserver(
@@ -96,23 +144,19 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
       <Container>
         <Bar aria-label="Sections">
           <Name href="#top">{profileData.name}</Name>
-          <Links>
-            {sections.map(s => (
-              <li key={s.id}>
-                <Link href={`#${s.id}`} $active={active === s.id} aria-current={active === s.id ? 'true' : undefined}>
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </Links>
-          <ThemeButton
+          <Links>{renderLinks()}</Links>
+          <Right>
+            <EmailButton href={`mailto:${profileData.email}`}>Email me</EmailButton>
+            <ThemeButton
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
           >
             <Icon icon={theme === 'dark' ? FaSun : FaMoon} size={16} />
-          </ThemeButton>
+            </ThemeButton>
+          </Right>
         </Bar>
+        <MobileLinks aria-label="Sections">{renderLinks()}</MobileLinks>
       </Container>
     </Header>
   );

@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled, { css } from 'styled-components';
 import { colors, fonts, type, spacing, radius, media, motion } from '../../styles/theme';
 import { splitTech } from '../../utils/text';
 import { Tag, TagList } from './Tag';
+import ShowMore, { collapsedOnScreen } from './ShowMore';
 
 export type EntryVariant = 'plain' | 'timeline' | 'tile';
 
 /** A list of resume items. "timeline" draws a line with a dot per item; "tile" puts each item in a card. */
+
 export const EntryList = styled.ol<{ $variant?: EntryVariant }>`
   display: grid;
   gap: ${p => (p.$variant === 'tile' ? spacing.s05 : spacing.s08)};
@@ -121,6 +123,7 @@ const Bullets = styled.ul`
   gap: ${spacing.s03};
 
   li {
+    ${collapsedOnScreen}
     position: relative;
     padding-left: ${spacing.s05};
     ${type.body01}
@@ -160,31 +163,47 @@ interface EntryProps {
   variant?: EntryVariant;
   /** Highlights the timeline dot (current job). */
   current?: boolean;
+  /** Show this many bullets, with a "Show more" button for the rest. */
+  bulletLimit?: number;
   children?: React.ReactNode;
 }
 
-const Entry: React.FC<EntryProps> = ({ title, dates, subtitle, bullets, stack, variant = 'plain', current, children }) => (
+export const BulletList: React.FC<{ bullets: string[]; limit?: number }> = ({ bullets, limit }) => {
+  const [open, setOpen] = useState(false);
+  const hidden = limit && !open ? Math.max(0, bullets.length - limit) : 0;
+  return (
+    <>
+      <Bullets>
+        {bullets.map((b, i) => (
+          <li key={i} data-collapsed={hidden > 0 && i >= (limit ?? 0)}>
+            {b}
+          </li>
+        ))}
+      </Bullets>
+      {hidden > 0 && <ShowMore onClick={() => setOpen(true)}>Show {hidden} more</ShowMore>}
+    </>
+  );
+};
+
+export const StackTags: React.FC<{ stack?: string }> = ({ stack }) =>
+  stack ? (
+    <Stack aria-label="Stack">
+      {splitTech(stack).map(t => (
+        <Tag key={t}>{t}</Tag>
+      ))}
+    </Stack>
+  ) : null;
+
+const Entry: React.FC<EntryProps> = ({ title, dates, subtitle, bullets, stack, variant = 'plain', current, bulletLimit, children }) => (
   <Item $variant={variant} $current={current}>
     <Head>
       <Title>{title}</Title>
       {dates && <Dates>{dates}</Dates>}
     </Head>
     {subtitle && <Sub>{subtitle}</Sub>}
-    {bullets && bullets.length > 0 && (
-      <Bullets>
-        {bullets.map((b, i) => (
-          <li key={i}>{b}</li>
-        ))}
-      </Bullets>
-    )}
+    {bullets && bullets.length > 0 && <BulletList bullets={bullets} limit={bulletLimit} />}
     {children}
-    {stack && (
-      <Stack aria-label="Stack">
-        {splitTech(stack).map(t => (
-          <Tag key={t}>{t}</Tag>
-        ))}
-      </Stack>
-    )}
+    <StackTags stack={stack} />
   </Item>
 );
 

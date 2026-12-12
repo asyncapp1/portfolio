@@ -1,4 +1,7 @@
 import { ProfileData } from './types';
+import backtotripIcon from '../assets/images/backtotrip/icon.svg';
+
+const BACKTOTRIP_LOGO = [backtotripIcon];
 
 // Content follows the resume on Google Drive (linked as `resume` below).
 export const profileData: ProfileData = {
@@ -12,6 +15,7 @@ export const profileData: ProfileData = {
   openToWork: true,
   spotlight: {
     name: "BackToTrip",
+    logo: BACKTOTRIP_LOGO,
     url: "https://www.backtotrip.com/",
     storeUrl: "https://play.google.com/store/apps/details?id=com.backtotrip.app",
     text: "SaaS for tour operators: shareable, interactive trip links instead of PDF itineraries. As founder I built all of it myself: Python backend, Flutter app and web app, and the Next.js website.",
@@ -81,6 +85,7 @@ export const profileData: ProfileData = {
   experiences: [
     {
       company: "BackToTrip",
+      logo: BACKTOTRIP_LOGO,
       link: "https://www.backtotrip.com/",
       position: "Founder",
       duration: "Apr 2026 - Present",
@@ -230,6 +235,7 @@ export const profileData: ProfileData = {
   projects: [
     {
       title: "BackToTrip",
+      logo: BACKTOTRIP_LOGO,
       link: "https://www.backtotrip.com/",
       duration: "Apr 2026 - Present",
       technologies: "Python, Flutter, Riverpod, Flutter Web, Next.js",

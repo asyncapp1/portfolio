@@ -4,7 +4,7 @@ The site follows **IBM's Carbon Design System** (https://carbondesignsystem.com)
 
 ## Rules
 
-1. **Content first.** Every job, project and skill is fully visible. Nothing is hidden behind clicks or scroll animations.
+1. **Content first, but scannable.** Long lists start short with a "Show more" button: 4 bullets per role, 4 companies, 5 projects. Printing always shows everything.
 2. **One accent colour.** Blue 60 (`#0f62fe`) is only used for links and buttons.
 3. **Square buttons, soft surfaces.** Buttons and inputs keep Carbon's square corners. Project cards use 8px corners, the photo 12px, and tags are pills (`radius` in theme.ts).
 4. **Spacing from the scale only.** Use `spacing.s01`–`s12` (2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px). No other values.
@@ -47,3 +47,7 @@ Fonts are IBM Plex Sans (300/400/600) and IBM Plex Mono (400).
 | `Button` `$kind="ghost"` | Ghost button |
 | `Tag` | Tag (gray; blue for languages) |
 | `Entry` `variant="tile"` | Tile |
+
+## Logos
+
+`Logo` shows a company or product logo in a 40px rounded square, or the first letter of the name when there is no logo. The BackToTrip artwork lives in `src/assets/images/backtotrip/`: `wordmark.svg` is the full logo (its lettering follows the text colour, so it works in dark mode) and `icon.svg` is the circle-only icon.

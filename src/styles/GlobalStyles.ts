@@ -64,7 +64,9 @@ const GlobalStyles = createGlobalStyle`
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 64px;
+    scroll-padding-top: 72px;
+
+    @media (max-width: 671px) { scroll-padding-top: 104px; }
     -webkit-text-size-adjust: 100%;
   }
 

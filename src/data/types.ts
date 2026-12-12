@@ -12,6 +12,8 @@ export interface TechnicalSkill {
 
 export interface Experience {
   company: string;
+  /** Logo image URLs to try in order; a letter is shown if none load. */
+  logo?: string[];
   link?: string;
   position: string;
   duration: string;
@@ -23,6 +25,8 @@ export interface Experience {
 
 export interface Project {
   title: string;
+  /** Logo image URLs to try in order; a letter is shown if none load. */
+  logo?: string[];
   /** Source code or store listing. */
   link?: string;
   duration: string;
@@ -76,6 +80,8 @@ export interface ProfileData {
   /** A product to highlight at the top of the page. */
   spotlight?: {
     name: string;
+    /** Logo image URLs to try in order; a letter is shown if none load. */
+    logo?: string[];
     url: string;
     storeUrl?: string;
     text: string;

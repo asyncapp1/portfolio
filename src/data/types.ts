@@ -41,6 +41,30 @@ export interface Extracurricular {
   description: string;
 }
 
+export interface YouTubeVideo {
+  /** The id from the video URL: youtube.com/watch?v=<id> or youtu.be/<id>. */
+  id: string;
+  title: string;
+  /** Optional one-line summary shown under the title. */
+  description?: string;
+  /** Optional, e.g. "Mar 2025". */
+  published?: string;
+  /** Optional, e.g. "12K views". */
+  views?: string;
+}
+
+export interface YouTubeChannel {
+  name: string;
+  handle: string;
+  url: string;
+  description: string;
+  topics: string[];
+  /** Optional, e.g. "1.2K subscribers". Hidden when empty. */
+  subscribers?: string;
+  /** Videos shown as cards. The first one is shown large. */
+  videos: YouTubeVideo[];
+}
+
 export interface ProfileData {
   name: string;
   /** Headline role shown in the hero. */
@@ -63,6 +87,7 @@ export interface ProfileData {
   coursework: string[];
   technicalSkills: TechnicalSkill[];
   experiences: Experience[];
+  youtubeChannel: YouTubeChannel;
   projects: Project[];
   extracurricular: Extracurricular[];
 }

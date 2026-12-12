@@ -133,7 +133,7 @@ const Contact: React.FC = () => {
   return (
     <Section
       id="contact"
-      eyebrow="05 · Contact"
+      eyebrow="06 · Contact"
       title={<>Let's build <em>something</em>.</>}
       intro="Hiring, freelance work, or a question about one of my videos: my inbox is open."
     >

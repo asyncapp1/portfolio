@@ -44,7 +44,7 @@ const Skills: React.FC = () => {
   ];
 
   return (
-    <Section id="skills" eyebrow="04 · Skills" title={<>The <em>toolbox</em>.</>}>
+    <Section id="skills" eyebrow="05 · Skills" title={<>The <em>toolbox</em>.</>}>
       <Reveal>
         <Rows>
           {groups.map(g => (

@@ -6,7 +6,7 @@ export const profileData: ProfileData = {
   tagline:
     "I build cross-platform apps in Flutter and the Go and Node.js backends behind them, and I teach it on YouTube.",
   about: [
-    "I'm a Full Stack Developer based in Gurugram, focused on Flutter on the front end and Go on the back end. I like owning a feature end to end: the architecture, the UI that has to feel right on every screen size, and the API that keeps it fast.",
+    "I'm an SDE 1 at Internshala in Gurugram, working across the stack with a focus on Flutter on the front end and Go on the back end. I like owning a feature end to end: the architecture, the UI that has to feel right on every screen size, and the API that keeps it fast.",
     "Since 2022 I've shipped products for startups in India, the Netherlands and Canada, published apps on the Play Store and a package on pub.dev, and run AsyncApp, a YouTube channel about Flutter and full-stack development.",
     "I care about clean architecture, offline-first apps, and code the next developer can read without a guide.",
   ],
@@ -70,12 +70,12 @@ export const profileData: ProfileData = {
     {
       company: "Internshala",
       link: "https://internshala.com/",
-      position: "Associate Software Engineer",
+      position: "SDE 1",
       duration: "Feb 2024 - Present",
       location: "Gurugram",
       remote: false,
       description: [
-        "Promoted from intern to full-time role based on exceptional Flutter development performance",
+        "Grew from intern to Associate Software Engineer to SDE 1 on the strength of my Flutter work",
         "Designed and implemented iOS Flutter application architecture using Riverpod with clean architecture principles (Repository Pattern, Use Cases, and Domain-Driven Design)",
         "Developed a robust centralized cookie management system for API interactions using Dio, improving authentication workflows and security",
         "Created background API calling system with retry mechanisms and offline-first capabilities",
@@ -162,6 +162,19 @@ export const profileData: ProfileData = {
     }
   ],
   
+  youtubeChannel: {
+    name: "AsyncApp",
+    handle: "@asyncapp",
+    url: "https://www.youtube.com/@asyncapp",
+    description:
+      "Tutorials on Flutter and full-stack development: state management, app architecture, animations, and connecting Flutter to Go and Node.js backends on AWS and Firebase.",
+    topics: ["Flutter", "State management", "App architecture", "Animations", "Go", "Node.js", "AWS", "Firebase"],
+    subscribers: "",
+    // Add videos here. Only the id and title are required; the thumbnail is loaded from YouTube.
+    // Example: { id: "dQw4w9WgXcQ", title: "Riverpod in 20 minutes", published: "Mar 2025", views: "12K views" },
+    videos: [],
+  },
+
   projects: [
     {
       title: "Parcha (Invoice & Inventory System)",

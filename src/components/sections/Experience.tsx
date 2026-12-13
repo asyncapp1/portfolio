@@ -1,195 +1,228 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
-import { colors, fonts, spacing, media } from '../../styles/theme';
+import styled, { css } from 'styled-components';
+import { colors, fonts, type, spacing, media } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
+import { Experience as Job } from '../../data/types';
+import { formatDates } from '../../utils/text';
 import Section from '../common/Section';
-import Reveal from '../common/Reveal';
-import Icon from '../common/Icon';
-import { Tags, Tag, splitTech } from '../common/Tags';
+import Logo from '../common/Logo';
+import { BulletList, StackTags } from '../common/Entry';
+import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
+import { isYouTubeRole } from './YouTube';
 
-const List = styled.ol`
-  border-top: 1px solid ${colors.border};
-`;
+/** Companies shown before "Show earlier roles". */
+const VISIBLE_COMPANIES = 4;
+/** Bullets shown per role before "Show more". */
+const VISIBLE_BULLETS = 4;
 
-const Item = styled.li`
-  border-bottom: 1px solid ${colors.border};
-`;
+interface CompanyGroup {
+  company: string;
+  link?: string;
+  logo?: string[];
+  location: string;
+  remote?: boolean;
+  roles: Job[];
+}
 
-const Toggle = styled.button`
-  width: 100%;
-  text-align: left;
+/** Consecutive roles at the same company become one group, like a LinkedIn profile. */
+const groupByCompany = (jobs: Job[]): CompanyGroup[] =>
+  jobs.reduce<CompanyGroup[]>((groups, job) => {
+    const last = groups[groups.length - 1];
+    if (last && last.company === job.company) last.roles.push(job);
+    else
+      groups.push({ company: job.company, link: job.link, logo: job.logo, location: job.location, remote: job.remote, roles: [job] });
+    return groups;
+  }, []);
+
+/** "Feb 2024 - Present" + "Apr 2026 - Present" → overall span of the group. */
+const groupSpan = (roles: Job[]) => {
+  const first = roles[roles.length - 1].duration.split(/\s*-{1,2}\s*/)[0];
+  const last = roles[0].duration.split(/\s*-{1,2}\s*/).pop();
+  return formatDates(`${first} - ${last}`);
+};
+
+const Groups = styled.ol`
   display: grid;
-  grid-template-columns: 11rem 1fr auto;
+  gap: ${spacing.s09};
+
+  ${media.print} { gap: 10pt; }
+`;
+
+const Group = styled.li`
+  ${collapsedOnScreen}
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: ${spacing.s05};
+
+  ${media.print} { display: block; break-inside: avoid; }
+`;
+
+const CompanyHead = styled.div`
+  display: flex;
+  justify-content: space-between;
   align-items: baseline;
-  gap: ${spacing.lg};
-  padding: ${spacing.lg} 0;
-  transition: color 0.2s ease;
+  gap: ${spacing.s05};
+  min-height: 40px;
 
-  &:hover h3 { color: ${colors.accent}; }
-
-  ${media.md} {
-    grid-template-columns: 1fr auto;
-    gap: 0.35rem ${spacing.md};
-
-    time { grid-column: 1 / -1; order: -1; }
-  }
-`;
-
-const When = styled.time`
-  font-family: ${fonts.mono};
-  font-size: 0.78rem;
-  color: ${colors.subtle};
-`;
-
-const Head = styled.div`
   h3 {
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
-    font-weight: 600;
-    color: ${colors.text};
-    transition: color 0.2s ease;
+    ${type.heading02}
+    color: ${colors.textPrimary};
+    a { color: inherit; }
+    a:hover { color: ${colors.linkPrimary}; }
   }
 
   p {
-    color: ${colors.muted};
-    font-size: 0.95rem;
-    margin-top: 0.15rem;
+    ${type.body01}
+    color: ${colors.textSecondary};
   }
+
+  ${media.belowMd} { flex-direction: column; gap: 0; }
 `;
 
-const Plus = styled.span<{ $open: boolean }>`
+const Span = styled.span`
+  font-family: ${fonts.mono};
+  ${type.code01}
+  color: ${colors.textHelper};
+  white-space: nowrap;
+`;
+
+const Roles = styled.ol<{ $multi: boolean }>`
+  margin-top: ${spacing.s05};
+  display: grid;
+  gap: ${spacing.s07};
+
+  ${p =>
+    p.$multi &&
+    css`
+      position: relative;
+      padding-left: ${spacing.s06};
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background: ${colors.borderSubtle};
+      }
+
+      ${media.print} { padding-left: 0; &::before { display: none; } }
+    `}
+
+  ${media.print} { gap: 6pt; margin-top: 4pt; }
+`;
+
+const Role = styled.li<{ $multi: boolean; $current: boolean }>`
   position: relative;
-  width: 14px;
-  height: 14px;
-  align-self: center;
-  color: ${colors.muted};
 
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 14px;
-    height: 1.5px;
-    background: currentColor;
-    transition: transform 0.25s ease;
-  }
-
-  &::after {
-    transform: rotate(${p => (p.$open ? '0deg' : '90deg')});
-  }
+  ${p =>
+    p.$multi &&
+    css`
+      &::before {
+        content: '';
+        position: absolute;
+        left: calc(-${spacing.s06} + 0px);
+        top: 7px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: ${p.$current ? colors.interactive : colors.background};
+        border: 1px solid ${p.$current ? colors.interactive : colors.borderStrong};
+      }
+      ${media.print} { &::before { display: none; } }
+    `}
 `;
 
-const Details = styled(motion.div)`
-  overflow: hidden;
-`;
+const RoleHead = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: ${spacing.s05};
 
-const DetailsInner = styled.div`
-  padding: 0 0 ${spacing.xl} calc(11rem + ${spacing.lg});
-
-  ${media.md} { padding-left: 0; }
-
-  ul {
-    margin-bottom: ${spacing.lg};
+  h4 {
+    ${type.headingCompact01}
+    font-size: 0.9375rem;
+    color: ${colors.textPrimary};
   }
 
-  li {
-    position: relative;
-    padding-left: 1.25rem;
-    color: ${colors.muted};
-    margin-bottom: 0.55rem;
-    max-width: 62ch;
-
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.7em;
-      width: 6px;
-      height: 1px;
-      background: ${colors.accent};
-    }
-  }
+  ${media.belowMd} { flex-direction: column; gap: ${spacing.s01}; }
 `;
 
-const CompanyLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.85rem;
-  color: ${colors.accent};
-  margin-bottom: ${spacing.md};
+const Current = styled.span`
+  margin-left: ${spacing.s03};
+  padding: 1px ${spacing.s03};
+  border-radius: 24px;
+  ${type.label01}
+  font-weight: 400;
+  background: ${colors.tagBlueBg};
+  color: ${colors.tagBlue};
 
-  &:hover { text-decoration: underline; text-underline-offset: 3px; }
+  ${media.print} { display: none; }
 `;
 
 const Experience: React.FC = () => {
-  const [open, setOpen] = useState<number | null>(0);
+  const [showAll, setShowAll] = useState(false);
+  const groups = groupByCompany(profileData.experiences.filter(e => !isYouTubeRole(e.link)));
+  const hiddenCount = showAll ? 0 : Math.max(0, groups.length - VISIBLE_COMPANIES);
 
   return (
-    <Section
-      id="experience"
-      eyebrow="02 · Experience"
-      title={<>Where I've <em>worked</em>.</>}
-      intro="Product teams, remote startups and my own channel. Select a role for details."
-    >
-      <Reveal>
-        <List>
-          {profileData.experiences.map((exp, i) => {
-            const isOpen = open === i;
-            const panelId = `exp-panel-${i}`;
-            return (
-              <Item key={exp.company + exp.position}>
-                <Toggle onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={panelId}>
-                  <When>{exp.duration}</When>
-                  <Head>
+    <Section id="experience" title="Experience">
+      <Groups>
+        {groups.map((g, gi) => {
+          const multi = g.roles.length > 1;
+          return (
+            <Group key={g.company + gi} data-collapsed={hiddenCount > 0 && gi >= VISIBLE_COMPANIES}>
+              <Logo name={g.company} sources={g.logo} />
+              <div>
+                <CompanyHead>
+                  <div>
                     <h3>
-                      {exp.position} · {exp.company}
+                      {g.link ? (
+                        <a href={g.link} target="_blank" rel="noopener noreferrer">
+                          {g.company}
+                        </a>
+                      ) : (
+                        g.company
+                      )}
                     </h3>
                     <p>
-                      {exp.location}
-                      {exp.remote ? ' · Remote' : ''}
+                      {multi ? `${g.roles.length} roles · ` : ''}
+                      {g.location}
+                      {g.remote ? ' · Remote' : ''}
                     </p>
-                  </Head>
-                  <Plus $open={isOpen} aria-hidden="true" />
-                </Toggle>
+                  </div>
+                  {multi && <Span>{groupSpan(g.roles)}</Span>}
+                </CompanyHead>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <Details
-                      id={panelId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <DetailsInner>
-                        {exp.link && (
-                          <CompanyLink href={exp.link} target="_blank" rel="noopener noreferrer">
-                            {exp.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                            <Icon icon={FiArrowUpRight} size={11} />
-                          </CompanyLink>
-                        )}
-                        <ul>
-                          {exp.description.map((d, j) => (
-                            <li key={j}>{d}</li>
-                          ))}
-                        </ul>
-                        <Tags>
-                          {splitTech(exp.technologies).map(t => (
-                            <Tag key={t}>{t}</Tag>
-                          ))}
-                        </Tags>
-                      </DetailsInner>
-                    </Details>
-                  )}
-                </AnimatePresence>
-              </Item>
-            );
-          })}
-        </List>
-      </Reveal>
+                <Roles $multi={multi}>
+                  {g.roles.map(r => {
+                    const current = /present/i.test(r.duration);
+                    return (
+                      <Role key={r.position + r.duration} $multi={multi} $current={current}>
+                        <RoleHead>
+                          <h4>
+                            {r.position}
+                            {current && <Current>Current</Current>}
+                          </h4>
+                          <Span>{formatDates(r.duration)}</Span>
+                        </RoleHead>
+                        <BulletList bullets={r.description} limit={VISIBLE_BULLETS} />
+                        <StackTags stack={r.technologies} />
+                      </Role>
+                    );
+                  })}
+                </Roles>
+              </div>
+            </Group>
+          );
+        })}
+      </Groups>
+      {hiddenCount > 0 && (
+        <ShowMore onClick={() => setShowAll(true)} style={{ marginTop: spacing.s07, marginLeft: 56 }}>
+          Show {hiddenCount} earlier {hiddenCount === 1 ? 'company' : 'companies'}
+        </ShowMore>
+      )}
     </Section>
   );
 };

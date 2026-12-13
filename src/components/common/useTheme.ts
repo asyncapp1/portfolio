@@ -5,8 +5,8 @@ const KEY = 'theme';
 
 const initialTheme = (): ThemeMode => {
   const stored = localStorage.getItem(KEY);
-  if (stored === 'dark' || stored === 'light') return stored;
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // A resume reads best on white, so light is the default until the visitor picks dark.
+  return stored === 'dark' ? 'dark' : 'light';
 };
 
 /** Light/dark mode, stored in localStorage and applied as <html data-theme>. */
@@ -15,7 +15,7 @@ export const useTheme = () => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#12110f' : '#f6f1e8');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#161616' : '#ffffff');
   }, [theme]);
 
   const toggle = useCallback(() => {

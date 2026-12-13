@@ -12,6 +12,8 @@ export interface TechnicalSkill {
 
 export interface Experience {
   company: string;
+  /** Logo image URLs to try in order; a letter is shown if none load. */
+  logo?: string[];
   link?: string;
   position: string;
   duration: string;
@@ -23,6 +25,8 @@ export interface Experience {
 
 export interface Project {
   title: string;
+  /** Logo image URLs to try in order; a letter is shown if none load. */
+  logo?: string[];
   /** Source code or store listing. */
   link?: string;
   duration: string;
@@ -30,13 +34,15 @@ export interface Project {
   description: string[];
   /** Where people can try it (store page, website, package page). */
   liveLink?: string;
-  /** Featured projects get a large card at the top of the section. */
+  /** Optional second link, e.g. the Play Store page next to a website. */
+  storeLink?: string;
+  /** Featured projects are listed first. */
   featured?: boolean;
   /** Short label shown on the card, e.g. "Play Store", "pub.dev". */
   platform?: string;
 }
 
-export interface Extracurricular {
+export interface Achievement {
   title: string;
   description: string;
 }
@@ -67,13 +73,20 @@ export interface YouTubeChannel {
 
 export interface ProfileData {
   name: string;
-  /** Headline role shown in the hero. */
+  /** Line under the name at the top of the page. */
   role: string;
-  /** One or two sentences under the name in the hero. */
-  tagline: string;
-  /** Paragraphs for the About section. */
+  /** Paragraphs for the Summary section. */
   about: string[];
-  /** Shows the "Open to opportunities" badge in the hero. */
+  /** A product to highlight at the top of the page. */
+  spotlight?: {
+    name: string;
+    /** Logo image URLs to try in order; a letter is shown if none load. */
+    logo?: string[];
+    url: string;
+    storeUrl?: string;
+    text: string;
+  };
+  /** Shows "Open to new opportunities" under the name. */
   openToWork: boolean;
   location: string;
   phone: string;
@@ -89,5 +102,5 @@ export interface ProfileData {
   experiences: Experience[];
   youtubeChannel: YouTubeChannel;
   projects: Project[];
-  extracurricular: Extracurricular[];
+  achievements: Achievement[];
 }

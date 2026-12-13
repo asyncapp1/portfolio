@@ -1,179 +1,155 @@
-import React from 'react';
-import styled from 'styled-components';
-import { FaGithub } from 'react-icons/fa6';
+import React, { useState } from 'react';
+import styled, { css } from 'styled-components';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { colors, fonts, spacing, radius, media } from '../../styles/theme';
+import { colors, fonts, type, spacing, radius, media, motion } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
 import { Project } from '../../data/types';
+import { formatDates, displayUrl } from '../../utils/text';
 import Section from '../common/Section';
-import Reveal from '../common/Reveal';
+import Logo from '../common/Logo';
 import Icon from '../common/Icon';
-import { Tags, Tag, splitTech } from '../common/Tags';
+import { BulletList, StackTags } from '../common/Entry';
+import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
 
-const Featured = styled.div`
+/** Projects shown before "Show more projects". */
+const VISIBLE_PROJECTS = 4;
+
+const Grid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: ${spacing.lg};
+  grid-template-columns: 1fr 1fr;
+  gap: ${spacing.s05};
 
-  ${media.lg} { grid-template-columns: 1fr 1fr; }
-  ${media.md} { grid-template-columns: 1fr; }
+  ${media.belowLg} { grid-template-columns: 1fr; }
+  ${media.print} { grid-template-columns: 1fr; gap: 8pt; }
 `;
 
-const Card = styled.article`
-  position: relative;
-  height: 100%;
+const Card = styled.li<{ $wide: boolean }>`
+  ${collapsedOnScreen}
   display: flex;
   flex-direction: column;
-  padding: ${spacing.xl};
-  background: ${colors.surface};
-  border: 1px solid ${colors.border};
-  border-radius: ${radius.lg};
-  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+  padding: ${spacing.s06};
+  background: ${colors.layer};
+  border: 1px solid transparent;
+  border-radius: ${radius.tile};
+  transition: border-color ${motion.moderate}, box-shadow ${motion.moderate};
 
   &:hover {
-    border-color: ${colors.accent};
-    transform: translateY(-3px);
+    border-color: ${colors.borderSubtle};
+    box-shadow: 0 6px 20px ${colors.shadow};
   }
+
+  ${p =>
+    p.$wide &&
+    css`
+      grid-column: 1 / -1;
+      background: ${colors.background};
+      border-color: ${colors.borderSubtle};
+      border-left: 3px solid ${colors.interactive};
+    `}
+
+  ${media.belowMd} { padding: ${spacing.s05}; }
+  ${media.print} {
+    padding: 0;
+    border: none;
+    background: none;
+    break-inside: avoid;
+  }
+`;
+
+const Head = styled.div`
+  display: flex;
+  gap: ${spacing.s04};
+  align-items: center;
+
+  div { flex: 1; min-width: 0; }
 
   h3 {
-    font-family: ${fonts.display};
-    font-weight: 400;
-    font-size: 1.85rem;
-    line-height: 1.1;
-    margin: ${spacing.lg} 0 ${spacing.md};
-    color: ${colors.text};
-  }
-
-  p {
-    color: ${colors.muted};
-    font-size: 0.95rem;
-    margin-bottom: ${spacing.lg};
-    flex: 1;
+    ${type.heading02}
+    color: ${colors.textPrimary};
   }
 `;
 
-const Meta = styled.div`
+const Meta = styled.p`
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  font-family: ${fonts.mono};
-  font-size: 0.75rem;
-  color: ${colors.subtle};
+  gap: ${spacing.s02} ${spacing.s04};
+  margin-top: ${spacing.s01};
+  ${type.body01}
+  color: ${colors.textSecondary};
+
+  time {
+    font-family: ${fonts.mono};
+    ${type.code01}
+    color: ${colors.textHelper};
+  }
 `;
 
-const Platform = styled.span`
-  color: ${colors.accent};
-  background: ${colors.accentSoft};
-  padding: 0.3rem 0.6rem;
-  border-radius: ${radius.full};
+const Badge = styled.span`
+  padding: 1px ${spacing.s03};
+  border-radius: ${radius.tag};
+  ${type.label01}
+  background: ${colors.tagBlueBg};
+  color: ${colors.tagBlue};
 `;
 
 const Links = styled.div`
   display: flex;
-  gap: ${spacing.md};
-  margin-top: ${spacing.lg};
-  padding-top: ${spacing.md};
-  border-top: 1px solid ${colors.border};
+  flex-wrap: wrap;
+  gap: ${spacing.s05};
+  margin-top: auto;
+  padding-top: ${spacing.s05};
 
   a {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: ${colors.text};
-
-    &:hover { color: ${colors.accent}; }
+    gap: ${spacing.s02};
+    ${type.bodyCompact01}
   }
+
+  ${media.print} { padding-top: 4pt; }
 `;
 
-const MoreTitle = styled.h3`
-  font-family: ${fonts.mono};
-  font-weight: 500;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${colors.subtle};
-  margin: clamp(3rem, 6vw, 4.5rem) 0 ${spacing.md};
+const Body = styled.div`
+  flex: 1;
+  margin-bottom: ${spacing.s02};
 `;
 
-const Rows = styled.ul`
-  border-top: 1px solid ${colors.border};
-`;
+const linkLabel = (url: string) => (/play\.google\.com/.test(url) ? 'Google Play' : displayUrl(url));
 
-const Row = styled.li`
-  border-bottom: 1px solid ${colors.border};
+/** The project's links without duplicates: main link first, then the store page. */
+const links = (p: Project) =>
+  Array.from(new Set([p.liveLink || p.link, p.storeLink].filter((u): u is string => !!u))).map(href => ({
+    href,
+    label: linkLabel(href),
+  }));
 
-  > a, > div {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr auto;
-    gap: ${spacing.lg};
-    align-items: baseline;
-    padding: ${spacing.lg} 0;
-  }
-
-  > a:hover strong { color: ${colors.accent}; }
-
-  strong {
-    font-weight: 600;
-    color: ${colors.text};
-    transition: color 0.2s ease;
-  }
-
-  span { color: ${colors.muted}; font-size: 0.93rem; }
-
-  em {
-    font-style: normal;
-    font-family: ${fonts.mono};
-    font-size: 0.75rem;
-    color: ${colors.subtle};
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  ${media.md} {
-    > a, > div {
-      grid-template-columns: 1fr auto;
-      gap: 0.3rem ${spacing.md};
-    }
-    span { grid-column: 1 / -1; grid-row: 2; }
-  }
-`;
-
-const cleanDate = (d: string) => d.replace(/\s+/g, ' ').trim();
-
-const isCodeLink = (url?: string) => !!url && /github\.com/.test(url);
-
-const FeaturedCard: React.FC<{ project: Project }> = ({ project: p }) => {
-  const live = p.liveLink;
-  const code = isCodeLink(p.link) ? p.link : undefined;
+const ProjectCard: React.FC<{ project: Project; wide: boolean; collapsed: boolean }> = ({ project: p, wide, collapsed }) => {
+  const isLive = p.platform === 'Live';
   return (
-    <Card>
-      <Meta>
-        {p.platform ? <Platform>{p.platform}</Platform> : <span />}
-        <span>{cleanDate(p.duration)}</span>
-      </Meta>
-      <h3>{p.title}</h3>
-      <p>{p.description[0]}</p>
-      <Tags>
-        {splitTech(p.technologies).map(t => (
-          <Tag key={t}>{t}</Tag>
-        ))}
-      </Tags>
-      {(live || code) && (
+    <Card $wide={wide} data-collapsed={collapsed}>
+      <Head>
+        <Logo name={p.title} sources={p.logo} size={wide ? 44 : 36} />
+        <div>
+          <h3>{p.title}</h3>
+          <Meta>
+            <time>{formatDates(p.duration)}</time>
+            {isLive && <Badge>Live</Badge>}
+            {p.platform && !isLive && <span>{p.platform}</span>}
+          </Meta>
+        </div>
+      </Head>
+      <Body>
+        <BulletList bullets={p.description} limit={wide ? undefined : 2} />
+        <StackTags stack={p.technologies} />
+      </Body>
+      {links(p).length > 0 && (
         <Links>
-          {live && (
-            <a href={live} target="_blank" rel="noopener noreferrer">
-              View project <Icon icon={FiArrowUpRight} size={11} />
+          {links(p).map(l => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label} <Icon icon={FiArrowUpRight} size={14} />
             </a>
-          )}
-          {code && (
-            <a href={code} target="_blank" rel="noopener noreferrer">
-              <Icon icon={FaGithub} size={14} /> Code
-            </a>
-          )}
+          ))}
         </Links>
       )}
     </Card>
@@ -181,54 +157,22 @@ const FeaturedCard: React.FC<{ project: Project }> = ({ project: p }) => {
 };
 
 const Projects: React.FC = () => {
-  const featured = profileData.projects.filter(p => p.featured);
-  const others = profileData.projects.filter(p => !p.featured);
+  const [showAll, setShowAll] = useState(false);
+  // Featured projects first; otherwise keep the order from profileData.
+  const projects = [...profileData.projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  const hidden = showAll ? 0 : Math.max(0, projects.length - VISIBLE_PROJECTS - 1);
 
   return (
-    <Section
-      id="projects"
-      eyebrow="03 · Projects"
-      title={<>Things I've <em>built</em>.</>}
-      intro="Apps on the Play Store, a published Flutter package, and products in progress."
-    >
-      <Featured>
-        {featured.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.08}>
-            <FeaturedCard project={p} />
-          </Reveal>
+    <Section id="projects" title="Projects">
+      <Grid>
+        {projects.map((p, i) => (
+          <ProjectCard key={p.title} project={p} wide={i === 0} collapsed={hidden > 0 && i > VISIBLE_PROJECTS} />
         ))}
-      </Featured>
-
-      {others.length > 0 && (
-        <Reveal>
-          <MoreTitle>More projects</MoreTitle>
-          <Rows>
-            {others.map(p => {
-              const href = p.liveLink || p.link;
-              const inner = (
-                <>
-                  <strong>{p.title}</strong>
-                  <span>{p.description[0]}</span>
-                  <em>
-                    {p.platform ?? cleanDate(p.duration)}
-                    {href && <Icon icon={FiArrowUpRight} size={10} />}
-                  </em>
-                </>
-              );
-              return (
-                <Row key={p.title}>
-                  {href ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      {inner}
-                    </a>
-                  ) : (
-                    <div>{inner}</div>
-                  )}
-                </Row>
-              );
-            })}
-          </Rows>
-        </Reveal>
+      </Grid>
+      {hidden > 0 && (
+        <ShowMore onClick={() => setShowAll(true)} style={{ marginTop: spacing.s06 }}>
+          Show {hidden} more projects
+        </ShowMore>
       )}
     </Section>
   );

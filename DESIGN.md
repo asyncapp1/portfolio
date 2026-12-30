@@ -57,3 +57,7 @@ When a project's or company's logo already spells out its name, set `wordmark` (
 ## Share card
 
 `public/share-card.jpg` (1200 x 630) is the image shown when the site link is shared on WhatsApp, LinkedIn and similar apps. Its source is `share-card/card.html`. To change it, edit that file, take a 1200 x 630 screenshot of it, and save it as a JPEG under 300 KB. Apps cache the old image, so give the file a new name (and update `public/index.html`) when it needs to refresh quickly.
+
+## SEO
+
+`npm run build` ends with `scripts/prerender.js`, which saves the rendered page into `build/index.html` so crawlers see the full resume without running JavaScript. Titles, descriptions and structured data live in `public/index.html`: when the job title, employer or skills change in `profileData.ts`, change them there and on the share card too.

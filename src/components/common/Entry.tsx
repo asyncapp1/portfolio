@@ -116,6 +116,9 @@ const Sub = styled.p`
   ${type.body01}
   color: ${colors.textSecondary};
   margin-top: ${spacing.s01};
+
+  /* Tall enough to tap. */
+  a { display: inline-block; padding: ${spacing.s01} 0; }
 `;
 
 const Bullets = styled.ul`

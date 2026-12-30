@@ -8,7 +8,7 @@ import { Container } from '../common/Section';
 import Button from '../common/Button';
 import Icon from '../common/Icon';
 import Showcase from './Showcase';
-import portrait from '../../assets/images/logo_first.png';
+import portrait from '../../assets/images/portrait/portrait.webp';
 
 const Wrapper = styled.header`
   padding: ${spacing.s10} 0 ${spacing.s09};
@@ -140,7 +140,7 @@ const ResumeHeader: React.FC = () => {
       <Container>
         <Identity>
           <Photo>
-            <img src={portrait} alt={`Portrait of ${p.name}`} />
+            <img src={portrait} alt={`Portrait of ${p.name}`} width={288} height={288} />
           </Photo>
           <div>
             <Name>{p.name}</Name>

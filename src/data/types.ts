@@ -25,7 +25,7 @@ export interface Experience {
 
 export interface Project {
   title: string;
-  /** Coloured card in "My work", under the summary; leave out to list the project only under Projects. `name` is a shorter title; `wordmark` is a full logo shown instead of it. */
+  /** Coloured card in "My work", at the top of the page; leave out to list the project only under Projects. `name` is a shorter title; `wordmark` is a full logo shown instead of it. */
   card?: { name?: string; color: string; summary: string; wordmark?: string };
   /** Logo image URLs to try in order; a letter is shown if none load. */
   logo?: string[];
@@ -83,15 +83,6 @@ export interface ProfileData {
   role: string;
   /** Paragraphs for the Summary section. */
   about: string[];
-  /** A product to highlight at the top of the page. */
-  spotlight?: {
-    name: string;
-    /** Logo image URLs to try in order; a letter is shown if none load. */
-    logo?: string[];
-    url: string;
-    storeUrl?: string;
-    text: string;
-  };
   /** Shows "Open to new opportunities" under the name. */
   openToWork: boolean;
   location: string;

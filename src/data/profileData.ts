@@ -15,17 +15,10 @@ export const profileData: ProfileData = {
   role: "SDE 1 at Internshala · Full Stack Flutter Developer",
   about: [
     "Full Stack Flutter Developer with 3 years of experience (2.5 years full-time) building Android and iOS apps with Riverpod, BLoC and Clean Architecture. At Internshala I built the iOS Flutter app from the ground up and integrated Flutter into the native Android app using Add-to-App.",
-    "I also build my own products. I'm the founder of BackToTrip (backtotrip.com), a SaaS for tour operators, and built it entirely myself: Python backend, Flutter app and web app, and the Next.js website. It's live, with the app on Google Play.",
+    "I also build my own projects. One is BackToTrip (backtotrip.com), a SaaS for tour operators that I built entirely myself: Python backend, Flutter app and web app, and the Next.js website. It's live, with the app on Google Play.",
     "Before Internshala I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India, published apps and a package on pub.dev, and I've made 80+ tech videos on my YouTube channel, AsyncApp.",
   ],
   openToWork: true,
-  spotlight: {
-    name: "BackToTrip",
-    logo: BACKTOTRIP_LOGO,
-    url: "https://www.backtotrip.com/",
-    storeUrl: "https://play.google.com/store/apps/details?id=com.backtotrip.app",
-    text: "SaaS for tour operators: shareable, interactive trip links instead of PDF itineraries. As founder I built all of it myself: Python backend, Flutter app and web app, and the Next.js website.",
-  },
   location: "Gurugram, Haryana",
   phone: "+91 7271088606",
   email: "navneetprajapati26@gmail.com",
@@ -89,22 +82,6 @@ export const profileData: ProfileData = {
   ],
 
   experiences: [
-    {
-      company: "BackToTrip",
-      logo: BACKTOTRIP_LOGO,
-      link: "https://www.backtotrip.com/",
-      position: "Founder",
-      duration: "Apr 2026 - Present",
-      location: "Gurugram, India",
-      remote: true,
-      description: [
-        "Founded BackToTrip and built the whole product myself: the Python backend, the Flutter mobile and web apps, and the Next.js website.",
-        "SaaS for tour operators that replaces PDF itineraries with shareable, interactive trip links their customers open on any device.",
-        "Role-based access for operator teams and a lead pipeline to track enquiries from first contact to booking.",
-        "Shipped to production: the website is live at backtotrip.com and the app is live on Google Play."
-      ],
-      technologies: "Python, Flutter, Riverpod, Flutter Web, Next.js"
-    },
     {
       company: "Internshala",
       link: "https://internshala.com/",
@@ -247,7 +224,7 @@ export const profileData: ProfileData = {
       duration: "Apr 2026 - Present",
       technologies: "Python, Flutter, Riverpod, Flutter Web, Next.js",
       description: [
-        "Founder. I built the whole product myself: Python backend, Flutter app and web app, Next.js website.",
+        "Built the whole product myself: Python backend, Flutter app and web app, Next.js website.",
         "SaaS for tour operators that replaces PDF itineraries with shareable, interactive trip links.",
         "Role-based access for operator teams and a lead pipeline to track enquiries.",
         "Live in production: backtotrip.com and the app on Google Play."
@@ -308,7 +285,6 @@ export const profileData: ProfileData = {
     },
     {
       title: "Restaurant Management Suite",
-      card: { name: "Restaurant Suite", color: "#ffd0b8", summary: "Orders, menus and outlets" },
       link: "",
       duration: "Present",
       technologies: "Go (GIN, GORM), PostgreSQL, Flutter, React",

@@ -18,15 +18,15 @@ beforeAll(() => {
 test('renders the name and every section', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: profileData.name })).toBeInTheDocument();
-  ['summary', 'work', 'experience', 'projects', 'youtube', 'skills', 'education'].forEach(id => {
+  ['work', 'summary', 'experience', 'projects', 'youtube', 'skills', 'education'].forEach(id => {
     expect(document.getElementById(id)).toBeInTheDocument();
   });
 });
 
-test('shows each project with a card under the summary', () => {
+test('shows each project with a card above the summary', () => {
   render(<App />);
   const work = document.getElementById('work')!;
-  expect(document.getElementById('summary')!.compareDocumentPosition(work) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(document.getElementById('summary')!.compareDocumentPosition(work) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   const cards = profileData.projects.filter(p => p.card);
   expect(within(work).getAllByRole('link')).toHaveLength(cards.length);
   cards.forEach(p =>

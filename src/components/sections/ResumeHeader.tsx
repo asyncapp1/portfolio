@@ -1,14 +1,13 @@
 import React from 'react';
 import styled from 'styled-components';
-import { FiArrowUpRight } from 'react-icons/fi';
-import { FaGooglePlay, FaEnvelope, FaPhone, FaLocationDot, FaLinkedin, FaGithub, FaYoutube, FaDownload, FaPrint } from 'react-icons/fa6';
-import { colors, type, spacing, media, radius, motion } from '../../styles/theme';
+import { FaEnvelope, FaPhone, FaLocationDot, FaLinkedin, FaGithub, FaYoutube, FaDownload, FaPrint } from 'react-icons/fa6';
+import { colors, type, spacing, media, motion } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
 import { displayUrl } from '../../utils/text';
 import { Container } from '../common/Section';
 import Button from '../common/Button';
 import Icon from '../common/Icon';
-import { ReactComponent as BackToTripWordmark } from '../../assets/images/backtotrip/wordmark.svg';
+import Showcase from './Showcase';
 import portrait from '../../assets/images/logo_first.png';
 
 const Wrapper = styled.header`
@@ -26,7 +25,7 @@ const Layout = styled.div`
   gap: ${spacing.s09};
   align-items: start;
 
-  ${media.belowLg} { grid-template-columns: 1fr; gap: ${spacing.s07}; }
+  ${media.belowLg} { grid-template-columns: minmax(0, 1fr); gap: ${spacing.s07}; }
   ${media.print} { display: block; }
 `;
 
@@ -143,82 +142,8 @@ const PrintOnly = styled.span`
   ${media.print} { && { display: inline; } }
 `;
 
-/* ---- BackToTrip card ---- */
-
-const Spotlight = styled.aside`
-  padding: ${spacing.s06};
-  background: ${colors.background};
-  border: 1px solid ${colors.borderSubtle};
-  border-radius: ${radius.tile};
-  box-shadow: 0 1px 2px ${colors.shadow}, 0 8px 24px ${colors.shadow};
-
-  ${media.print} { box-shadow: none; border: none; padding: 0; margin-top: 8pt; }
-`;
-
-const SpotHead = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: ${spacing.s04};
-
-  h2 {
-    margin: 0;
-    line-height: 0;
-    color: ${colors.textPrimary};
-
-    svg { height: 48px; width: auto; }
-  }
-
-  p {
-    ${type.label01}
-    color: ${colors.textHelper};
-    margin-top: ${spacing.s03};
-  }
-
-  ${media.print} { h2 svg { height: 28px; } }
-`;
-
-const Live = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: ${spacing.s02};
-  padding: 2px ${spacing.s03};
-  border-radius: ${radius.tag};
-  ${type.label01}
-  background: ${colors.tagBlueBg};
-  color: ${colors.tagBlue};
-
-  &::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: ${colors.supportSuccess};
-  }
-
-  ${media.print} { display: none; }
-`;
-
-const SpotText = styled.p`
-  ${type.body01}
-  color: ${colors.textSecondary};
-  margin-top: ${spacing.s05};
-`;
-
-const SpotLinks = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: ${spacing.s03};
-  margin-top: ${spacing.s06};
-
-  a { justify-content: center; }
-
-  ${media.print} { display: none; }
-`;
-
 const ResumeHeader: React.FC = () => {
   const p = profileData;
-  const s = p.spotlight;
 
   return (
     <Wrapper>
@@ -281,30 +206,7 @@ const ResumeHeader: React.FC = () => {
             </Actions>
           </div>
 
-          {s && (
-            <Spotlight aria-label={`Founder of ${s.name}`}>
-              <SpotHead>
-                <div>
-                  <h2>
-                    {s.name === 'BackToTrip' ? <BackToTripWordmark aria-label={s.name} /> : s.name}
-                  </h2>
-                  <p>Founder · {displayUrl(s.url)}</p>
-                </div>
-                <Live>Live</Live>
-              </SpotHead>
-              <SpotText>{s.text}</SpotText>
-              <SpotLinks>
-                <Button as="a" href={s.url} target="_blank" rel="noopener noreferrer" $size="sm">
-                  Visit site <Icon icon={FiArrowUpRight} size={14} />
-                </Button>
-                {s.storeUrl && (
-                  <Button as="a" href={s.storeUrl} target="_blank" rel="noopener noreferrer" $kind="tertiary" $size="sm">
-                    <Icon icon={FaGooglePlay} size={12} /> Google Play
-                  </Button>
-                )}
-              </SpotLinks>
-            </Spotlight>
-          )}
+          <Showcase />
         </Layout>
       </Container>
     </Wrapper>

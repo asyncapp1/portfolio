@@ -7,6 +7,7 @@ const Box = styled.span<{ $size: number; $background?: string }>`
   height: ${p => p.$size}px;
   flex-shrink: 0;
   display: grid;
+  grid-template: 100% / 100%; /* keeps tall logos inside the tile */
   place-items: center;
   border-radius: ${radius.tile};
   border: 1px solid ${colors.borderSubtle};

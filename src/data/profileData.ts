@@ -1,5 +1,8 @@
 import { ProfileData } from './types';
 import backtotripIcon from '../assets/images/backtotrip/icon.svg';
+import backtotripWordmark from '../assets/images/backtotrip/wordmark.svg';
+import appdropIcon from '../assets/images/appdrop/icon.svg';
+import parchaIcon from '../assets/images/parcha/icon.svg';
 import receditLight from '../assets/images/recedit/wordmark-light.svg';
 import receditDark from '../assets/images/recedit/wordmark-dark.svg';
 import wifiMirrorIcon from '../assets/images/wifi-mirror/icon.svg';
@@ -238,6 +241,7 @@ export const profileData: ProfileData = {
   projects: [
     {
       title: "BackToTrip",
+      card: { color: "#ffe49b", summary: "Trip links for tour operators", wordmark: backtotripWordmark },
       logo: BACKTOTRIP_LOGO,
       link: "https://www.backtotrip.com/",
       duration: "Apr 2026 - Present",
@@ -255,6 +259,7 @@ export const profileData: ProfileData = {
     },
     {
       title: "RECedit",
+      card: { color: "#ffb2fc", summary: "Record and edit tutorials" },
       wordmark: { light: receditLight, dark: receditDark },
       link: "https://github.com/navneetprajapati26/rec-edit",
       duration: "Dec 2026 - Present",
@@ -269,7 +274,25 @@ export const profileData: ProfileData = {
       platform: "Open source"
     },
     {
+      title: "AppDrop",
+      card: { color: "#b2dfff", summary: "Share app builds" },
+      logo: [appdropIcon],
+      logoBackground: "#202124",
+      link: "https://github.com/navneetprajapati26/app-drop",
+      duration: "Apr 2026",
+      technologies: "Next.js, TypeScript, Google Drive API",
+      description: [
+        "Upload iOS IPA and Android APK files and share over-the-air install links, without TestFlight or app stores.",
+        "Builds stay in the user's own Google Drive, with a QR code per build and version history."
+      ],
+      liveLink: "https://www.appdrop.in/",
+      storeLink: "https://github.com/navneetprajapati26/app-drop",
+      featured: true,
+      platform: "Web app"
+    },
+    {
       title: "WiFi Mirror",
+      card: { color: "#b2ffc7", summary: "Local screen sharing" },
       logo: [wifiMirrorIcon],
       logoBackground: "#202124",
       link: "https://github.com/navneetprajapati26/wifi-mirror",
@@ -285,6 +308,7 @@ export const profileData: ProfileData = {
     },
     {
       title: "Restaurant Management Suite",
+      card: { name: "Restaurant Suite", color: "#ffd0b8", summary: "Orders, menus and outlets" },
       link: "",
       duration: "Present",
       technologies: "Go (GIN, GORM), PostgreSQL, Flutter, React",
@@ -299,6 +323,9 @@ export const profileData: ProfileData = {
     },
     {
       title: "Parcha (Invoice & Inventory System)",
+      card: { name: "Parcha", color: "#d9d2ff", summary: "Invoices and inventory" },
+      logo: [parchaIcon],
+      logoBackground: "#ffffff",
       link: "https://play.google.com/store/apps/details?id=com.asyncapps.parcha.app",
       duration: "12 2024 – 01 2025",
       technologies: "Flutter (Riverpod), SQLite, IndexDB",

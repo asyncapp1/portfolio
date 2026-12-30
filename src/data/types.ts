@@ -25,6 +25,8 @@ export interface Experience {
 
 export interface Project {
   title: string;
+  /** Coloured card in "My work", under the summary; leave out to list the project only under Projects. `name` is a shorter title; `wordmark` is a full logo shown instead of it. */
+  card?: { name?: string; color: string; summary: string; wordmark?: string };
   /** Logo image URLs to try in order; a letter is shown if none load. */
   logo?: string[];
   /** Tile colour behind the logo, for artwork that needs a dark background. */

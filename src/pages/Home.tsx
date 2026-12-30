@@ -1,6 +1,7 @@
 import React from 'react';
 import ResumeHeader from '../components/sections/ResumeHeader';
 import Summary from '../components/sections/Summary';
+import Showcase from '../components/sections/Showcase';
 import Experience from '../components/sections/Experience';
 import Projects from '../components/sections/Projects';
 import YouTube from '../components/sections/YouTube';
@@ -11,6 +12,7 @@ const Home: React.FC = () => (
   <>
     <ResumeHeader />
     <Summary />
+    <Showcase />
     <Experience />
     <Projects />
     <YouTube />

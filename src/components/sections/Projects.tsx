@@ -69,6 +69,17 @@ const Head = styled.div`
   }
 `;
 
+/** Full logo standing in for the written title; the file follows the theme. */
+const Wordmark = styled.img<{ $theme: 'light' | 'dark' }>`
+  display: ${p => (p.$theme === 'light' ? 'block' : 'none')};
+  height: 56px;
+  width: auto;
+  margin-bottom: ${spacing.s03};
+
+  [data-theme='dark'] & { display: ${p => (p.$theme === 'dark' ? 'block' : 'none')}; }
+  ${media.print} { && { display: ${p => (p.$theme === 'light' ? 'block' : 'none')}; height: 28pt; } }
+`;
+
 const Meta = styled.p`
   display: flex;
   flex-wrap: wrap;
@@ -115,7 +126,11 @@ const Body = styled.div`
   margin-bottom: ${spacing.s02};
 `;
 
-const linkLabel = (url: string) => (/play\.google\.com/.test(url) ? 'Google Play' : displayUrl(url));
+const linkLabel = (url: string) => {
+  if (/play\.google\.com/.test(url)) return 'Google Play';
+  if (/\/\/github\.com/.test(url)) return 'GitHub';
+  return displayUrl(url);
+};
 
 /** The project's links without duplicates: main link first, then the store page. */
 const links = (p: Project) =>
@@ -129,9 +144,18 @@ const ProjectCard: React.FC<{ project: Project; wide: boolean; collapsed: boolea
   return (
     <Card $wide={wide} data-collapsed={collapsed}>
       <Head>
-        <Logo name={p.title} sources={p.logo} size={wide ? 44 : 36} />
+        {!p.wordmark && <Logo name={p.title} sources={p.logo} size={wide ? 44 : 36} background={p.logoBackground} />}
         <div>
-          <h3>{p.title}</h3>
+          <h3>
+            {p.wordmark ? (
+              <>
+                <Wordmark $theme="light" src={p.wordmark.light} alt={p.title} />
+                <Wordmark $theme="dark" src={p.wordmark.dark} alt={p.title} />
+              </>
+            ) : (
+              p.title
+            )}
+          </h3>
           <Meta>
             <time>{formatDates(p.duration)}</time>
             {isLive && <Badge>Live</Badge>}

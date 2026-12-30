@@ -51,3 +51,5 @@ Fonts are IBM Plex Sans (300/400/600) and IBM Plex Mono (400).
 ## Logos
 
 `Logo` shows a company or product logo in a 40px rounded square, or the first letter of the name when there is no logo. The BackToTrip artwork lives in `src/assets/images/backtotrip/`: `wordmark.svg` is the full logo (its lettering follows the text colour, so it works in dark mode) and `icon.svg` is the circle-only icon.
+
+When a project's logo already spells out its name, set `wordmark` (light and dark files) instead of `logo`: the card shows the full logo at a larger size and does not repeat the name. Use `logoBackground` for artwork that only works on a dark tile, such as WiFi Mirror.

@@ -1,5 +1,8 @@
 import { ProfileData } from './types';
 import backtotripIcon from '../assets/images/backtotrip/icon.svg';
+import receditLight from '../assets/images/recedit/wordmark-light.svg';
+import receditDark from '../assets/images/recedit/wordmark-dark.svg';
+import wifiMirrorIcon from '../assets/images/wifi-mirror/icon.svg';
 
 const BACKTOTRIP_LOGO = [backtotripIcon];
 
@@ -251,15 +254,34 @@ export const profileData: ProfileData = {
       platform: "Live"
     },
     {
+      title: "RECedit",
+      wordmark: { light: receditLight, dark: receditDark },
+      link: "https://github.com/navneetprajapati26/rec-edit",
+      duration: "Dec 2026 - Present",
+      technologies: "Flutter, Riverpod, Swift, MCP, Next.js",
+      description: [
+        "Free, open-source studio for recording your screen, camera and voice, then cutting the take on a timeline.",
+        "Exports tutorials, full-length videos, reels and shorts. Runs on macOS, Android and in the browser."
+      ],
+      liveLink: "https://navneetprajapati26.github.io/rec-edit/",
+      storeLink: "https://github.com/navneetprajapati26/rec-edit",
+      featured: true,
+      platform: "Open source"
+    },
+    {
       title: "WiFi Mirror",
-      link: "https://navneetprajapati26.github.io/wifi-mirror/",
+      logo: [wifiMirrorIcon],
+      logoBackground: "#202124",
+      link: "https://github.com/navneetprajapati26/wifi-mirror",
       duration: "Jan 2026",
       technologies: "Flutter, WebRTC",
       description: [
         "Cross-platform screen sharing over local WiFi, with multi-viewer WebRTC streaming and browser-based viewing."
       ],
-      liveLink: "https://navneetprajapati26.github.io/wifi-mirror/",
-      featured: true
+      liveLink: "https://wifimirror.asyncapps.com/",
+      storeLink: "https://play.google.com/store/apps/details?id=com.asyncapps.wifimirror",
+      featured: true,
+      platform: "Play Store"
     },
     {
       title: "Restaurant Management Suite",

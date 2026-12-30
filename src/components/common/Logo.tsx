@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { colors, radius } from '../../styles/theme';
 
-const Box = styled.span<{ $size: number }>`
+const Box = styled.span<{ $size: number; $background?: string }>`
   width: ${p => p.$size}px;
   height: ${p => p.$size}px;
   flex-shrink: 0;
@@ -10,7 +10,7 @@ const Box = styled.span<{ $size: number }>`
   place-items: center;
   border-radius: ${radius.tile};
   border: 1px solid ${colors.borderSubtle};
-  background: ${colors.background};
+  background: ${p => p.$background || colors.background};
   color: ${colors.textPrimary};
   font-weight: 600;
   font-size: ${p => Math.round(p.$size * 0.4)}px;
@@ -31,14 +31,16 @@ interface LogoProps {
   /** Image URLs to try in order. Falls back to the first letter of the name. */
   sources?: string[];
   size?: number;
+  /** Tile colour, for artwork that needs a dark background. */
+  background?: string;
 }
 
 /** Company or product mark: the real logo when one loads, otherwise a neutral initial. */
-const Logo: React.FC<LogoProps> = ({ name, sources = [], size = 40 }) => {
+const Logo: React.FC<LogoProps> = ({ name, sources = [], size = 40, background }) => {
   const [index, setIndex] = useState(0);
   const src = sources[index];
   return (
-    <Box $size={size} aria-hidden="true">
+    <Box $size={size} $background={background} aria-hidden="true">
       {src ? <img src={src} alt="" onError={() => setIndex(i => i + 1)} /> : name.trim().charAt(0).toUpperCase()}
     </Box>
   );

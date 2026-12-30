@@ -27,6 +27,10 @@ export interface Project {
   title: string;
   /** Logo image URLs to try in order; a letter is shown if none load. */
   logo?: string[];
+  /** Tile colour behind the logo, for artwork that needs a dark background. */
+  logoBackground?: string;
+  /** Full logo that spells out the name, per theme. Replaces both the logo tile and the written title. */
+  wordmark?: { light: string; dark: string };
   /** Source code or store listing. */
   link?: string;
   duration: string;

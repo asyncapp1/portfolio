@@ -14,6 +14,8 @@ export interface Experience {
   company: string;
   /** Logo image URLs to try in order; a letter is shown if none load. */
   logo?: string[];
+  /** Full logo that spells out the company name, per theme. Replaces both the logo tile and the written name. */
+  wordmark?: { light: string; dark: string };
   link?: string;
   position: string;
   duration: string;

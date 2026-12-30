@@ -6,6 +6,7 @@ import { Experience as Job } from '../../data/types';
 import { formatDates } from '../../utils/text';
 import Section from '../common/Section';
 import Logo from '../common/Logo';
+import Wordmark from '../common/Wordmark';
 import { BulletList, StackTags } from '../common/Entry';
 import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
 import { isYouTubeRole } from './YouTube';
@@ -19,6 +20,7 @@ interface CompanyGroup {
   company: string;
   link?: string;
   logo?: string[];
+  wordmark?: Job['wordmark'];
   location: string;
   remote?: boolean;
   roles: Job[];
@@ -30,7 +32,7 @@ const groupByCompany = (jobs: Job[]): CompanyGroup[] =>
     const last = groups[groups.length - 1];
     if (last && last.company === job.company) last.roles.push(job);
     else
-      groups.push({ company: job.company, link: job.link, logo: job.logo, location: job.location, remote: job.remote, roles: [job] });
+      groups.push({ company: job.company, link: job.link, logo: job.logo, wordmark: job.wordmark, location: job.location, remote: job.remote, roles: [job] });
     return groups;
   }, []);
 
@@ -57,6 +59,16 @@ const Group = styled.li`
   ${media.print} { display: block; break-inside: avoid; }
 `;
 
+/** Company content beside the logo tile; a wordmark has no tile, so its heading starts at the left edge. */
+const Content = styled.div<{ $wordmark: boolean }>`
+  grid-column: 2;
+  min-width: 0;
+
+  > :first-child { margin-left: ${p => (p.$wordmark ? '-56px' : 0)}; }
+
+  ${media.print} { > :first-child { margin-left: 0; } }
+`;
+
 const CompanyHead = styled.div`
   display: flex;
   justify-content: space-between;
@@ -67,7 +79,8 @@ const CompanyHead = styled.div`
   h3 {
     ${type.heading02}
     color: ${colors.textPrimary};
-    a { color: inherit; }
+    a { color: inherit; display: inline-block; }
+    img { margin-bottom: ${spacing.s02}; }
     a:hover { color: ${colors.linkPrimary}; }
   }
 
@@ -171,19 +184,20 @@ const Experience: React.FC = () => {
       <Groups>
         {groups.map((g, gi) => {
           const multi = g.roles.length > 1;
+          const name = g.wordmark ? <Wordmark name={g.company} sources={g.wordmark} height={44} /> : g.company;
           return (
             <Group key={g.company + gi} data-collapsed={hiddenCount > 0 && gi >= VISIBLE_COMPANIES}>
-              <Logo name={g.company} sources={g.logo} />
-              <div>
+              {!g.wordmark && <Logo name={g.company} sources={g.logo} />}
+              <Content $wordmark={!!g.wordmark}>
                 <CompanyHead>
                   <div>
                     <h3>
                       {g.link ? (
                         <a href={g.link} target="_blank" rel="noopener noreferrer">
-                          {g.company}
+                          {name}
                         </a>
                       ) : (
-                        g.company
+                        name
                       )}
                     </h3>
                     <p>
@@ -213,7 +227,7 @@ const Experience: React.FC = () => {
                     );
                   })}
                 </Roles>
-              </div>
+              </Content>
             </Group>
           );
         })}

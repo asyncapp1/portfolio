@@ -9,25 +9,42 @@ import Icon from '../common/Icon';
 const Title = styled.h2`
   ${type.heading02}
   color: ${colors.textPrimary};
+  margin-top: ${spacing.s09};
   margin-bottom: ${spacing.s04};
 `;
 
-/** One column beside the name; two when the header stacks on tablets. */
-const Grid = styled.ul`
+/** One row across the page; below the full page width it scrolls sideways. */
+const Row = styled.ul`
   display: grid;
-  gap: ${spacing.s03};
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: ${spacing.s04};
 
-  ${media.belowLg} { grid-template-columns: 1fr 1fr; }
-  ${media.belowMd} { grid-template-columns: 1fr; }
+  ${media.belowLg} {
+    grid-auto-columns: 184px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin: 0 -${spacing.s07};
+    padding: 0 ${spacing.s07} ${spacing.s03};
+    scroll-padding: 0 ${spacing.s07};
+
+    li { scroll-snap-align: start; }
+  }
+  ${media.belowMd} {
+    margin: 0 -${spacing.s05};
+    padding: 0 ${spacing.s05} ${spacing.s03};
+    scroll-padding: 0 ${spacing.s05};
+  }
 `;
 
 /** The card colours are the same in both themes, so the text is always dark. */
 const Card = styled.a<{ $color: string }>`
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: ${spacing.s04};
+  flex-direction: column;
   height: 100%;
-  padding: ${spacing.s04} ${spacing.s05};
+  min-height: 136px;
+  padding: ${spacing.s05};
   border-radius: ${radius.image};
   background: ${p => p.$color};
   color: #161616 !important;
@@ -36,29 +53,27 @@ const Card = styled.a<{ $color: string }>`
 
   &:hover { box-shadow: inset 0 0 0 2px #161616; }
 
-  > svg { margin-left: auto; flex-shrink: 0; }
-`;
-
-const Text = styled.div`
-  min-width: 0;
-
-  h3 { ${type.heading02} }
+  h3 {
+    ${type.heading02}
+    margin-top: auto;
+  }
   p { ${type.body01} }
+  > svg { position: absolute; top: ${spacing.s05}; right: ${spacing.s05}; }
 `;
 
 const Wordmark = styled.img`
   display: block;
-  height: 40px;
+  height: 52px;
   width: auto;
   max-width: 100%;
-  margin-bottom: ${spacing.s02};
+  margin-bottom: ${spacing.s03};
 `;
 
 /** Projects that have a `card`, as coloured cards with their logos. Screen only: the Projects section covers print. */
 const Showcase: React.FC = () => (
   <section id="work" className="no-print" aria-labelledby="work-title">
     <Title id="work-title">My work</Title>
-    <Grid>
+    <Row>
       {profileData.projects.map(p => {
         if (!p.card) return null;
         const { color, summary, name = p.title } = p.card;
@@ -72,16 +87,14 @@ const Showcase: React.FC = () => (
               {...(href && { target: '_blank', rel: 'noopener noreferrer' })}
             >
               {!wordmark && <Logo name={name} sources={p.logo} size={40} background={p.logoBackground} />}
-              <Text>
-                <h3>{wordmark ? <Wordmark src={wordmark} alt={name} /> : name}</h3>
-                <p>{summary}</p>
-              </Text>
+              <h3>{wordmark ? <Wordmark src={wordmark} alt={name} /> : name}</h3>
+              <p>{summary}</p>
               <Icon icon={href ? FiArrowUpRight : FiArrowDown} size={18} />
             </Card>
           </li>
         );
       })}
-    </Grid>
+    </Row>
   </section>
 );
 

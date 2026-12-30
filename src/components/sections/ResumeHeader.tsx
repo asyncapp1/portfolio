@@ -19,16 +19,6 @@ const Wrapper = styled.header`
   ${media.print} { padding: 0 0 10pt; background: none; }
 `;
 
-const Layout = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: ${spacing.s09};
-  align-items: start;
-
-  ${media.belowLg} { grid-template-columns: minmax(0, 1fr); gap: ${spacing.s07}; }
-  ${media.print} { display: block; }
-`;
-
 const Identity = styled.div`
   display: flex;
   gap: ${spacing.s06};
@@ -148,66 +138,62 @@ const ResumeHeader: React.FC = () => {
   return (
     <Wrapper>
       <Container>
-        <Layout>
+        <Identity>
+          <Photo>
+            <img src={portrait} alt={`Portrait of ${p.name}`} />
+          </Photo>
           <div>
-            <Identity>
-              <Photo>
-                <img src={portrait} alt={`Portrait of ${p.name}`} />
-              </Photo>
-              <div>
-                <Name>{p.name}</Name>
-                <Role>
-                  {p.role.split(' · ').map((part, i) => (
-                    <React.Fragment key={part}>
-                      {i > 0 && <Sep aria-hidden="true">/</Sep>}
-                      {i === 0 ? <strong>{part}</strong> : part}
-                    </React.Fragment>
-                  ))}
-                </Role>
-              </div>
-            </Identity>
-
-            <Details>
-              <li>
-                <Icon icon={FaLocationDot} size={14} /> {p.location}
-              </li>
-              <li>
-                <Icon icon={FaEnvelope} size={14} /> <a href={`mailto:${p.email}`}>{p.email}</a>
-              </li>
-              <li>
-                <Icon icon={FaPhone} size={14} /> <a href={`tel:${p.phone.replace(/\s/g, '')}`}>{p.phone}</a>
-              </li>
-              {p.openToWork && <Available>Open to new opportunities</Available>}
-              <PrintOnly as="li">
-                {displayUrl(p.linkedin)} · {displayUrl(p.github)} · {displayUrl(p.youtube)}
-              </PrintOnly>
-            </Details>
-
-            <Actions className="no-print">
-              <Button as="a" href={p.resume} target="_blank" rel="noopener noreferrer">
-                <Icon icon={FaDownload} size={14} /> Download resume
-              </Button>
-              <Button as="a" href={p.cv} target="_blank" rel="noopener noreferrer" $kind="tertiary">
-                Full CV
-              </Button>
-              <Divider />
-              <Social href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                <Icon icon={FaLinkedin} size={18} />
-              </Social>
-              <Social href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-                <Icon icon={FaGithub} size={18} />
-              </Social>
-              <Social href={p.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-                <Icon icon={FaYoutube} size={18} />
-              </Social>
-              <Social as="button" onClick={() => window.print()} aria-label="Print or save as PDF" title="Print or save as PDF">
-                <Icon icon={FaPrint} size={16} />
-              </Social>
-            </Actions>
+            <Name>{p.name}</Name>
+            <Role>
+              {p.role.split(' · ').map((part, i) => (
+                <React.Fragment key={part}>
+                  {i > 0 && <Sep aria-hidden="true">/</Sep>}
+                  {i === 0 ? <strong>{part}</strong> : part}
+                </React.Fragment>
+              ))}
+            </Role>
           </div>
+        </Identity>
 
-          <Showcase />
-        </Layout>
+        <Details>
+          <li>
+            <Icon icon={FaLocationDot} size={14} /> {p.location}
+          </li>
+          <li>
+            <Icon icon={FaEnvelope} size={14} /> <a href={`mailto:${p.email}`}>{p.email}</a>
+          </li>
+          <li>
+            <Icon icon={FaPhone} size={14} /> <a href={`tel:${p.phone.replace(/\s/g, '')}`}>{p.phone}</a>
+          </li>
+          {p.openToWork && <Available>Open to new opportunities</Available>}
+          <PrintOnly as="li">
+            {displayUrl(p.linkedin)} · {displayUrl(p.github)} · {displayUrl(p.youtube)}
+          </PrintOnly>
+        </Details>
+
+        <Actions className="no-print">
+          <Button as="a" href={p.resume} target="_blank" rel="noopener noreferrer">
+            <Icon icon={FaDownload} size={14} /> Download resume
+          </Button>
+          <Button as="a" href={p.cv} target="_blank" rel="noopener noreferrer" $kind="tertiary">
+            Full CV
+          </Button>
+          <Divider />
+          <Social href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <Icon icon={FaLinkedin} size={18} />
+          </Social>
+          <Social href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <Icon icon={FaGithub} size={18} />
+          </Social>
+          <Social href={p.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <Icon icon={FaYoutube} size={18} />
+          </Social>
+          <Social as="button" onClick={() => window.print()} aria-label="Print or save as PDF" title="Print or save as PDF">
+            <Icon icon={FaPrint} size={16} />
+          </Social>
+        </Actions>
+
+        <Showcase />
       </Container>
     </Wrapper>
   );

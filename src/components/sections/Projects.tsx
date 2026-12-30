@@ -7,6 +7,7 @@ import { Project } from '../../data/types';
 import { formatDates, displayUrl } from '../../utils/text';
 import Section from '../common/Section';
 import Logo from '../common/Logo';
+import Wordmark from '../common/Wordmark';
 import Icon from '../common/Icon';
 import { BulletList, StackTags } from '../common/Entry';
 import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
@@ -66,18 +67,9 @@ const Head = styled.div`
   h3 {
     ${type.heading02}
     color: ${colors.textPrimary};
+
+    img { margin-bottom: ${spacing.s03}; }
   }
-`;
-
-/** Full logo standing in for the written title; the file follows the theme. */
-const Wordmark = styled.img<{ $theme: 'light' | 'dark' }>`
-  display: ${p => (p.$theme === 'light' ? 'block' : 'none')};
-  height: 56px;
-  width: auto;
-  margin-bottom: ${spacing.s03};
-
-  [data-theme='dark'] & { display: ${p => (p.$theme === 'dark' ? 'block' : 'none')}; }
-  ${media.print} { && { display: ${p => (p.$theme === 'light' ? 'block' : 'none')}; height: 28pt; } }
 `;
 
 const Meta = styled.p`
@@ -148,10 +140,7 @@ const ProjectCard: React.FC<{ project: Project; wide: boolean; collapsed: boolea
         <div>
           <h3>
             {p.wordmark ? (
-              <>
-                <Wordmark $theme="light" src={p.wordmark.light} alt={p.title} />
-                <Wordmark $theme="dark" src={p.wordmark.dark} alt={p.title} />
-              </>
+              <Wordmark name={p.title} sources={p.wordmark} height={56} />
             ) : (
               p.title
             )}

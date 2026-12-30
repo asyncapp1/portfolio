@@ -5,9 +5,12 @@ import appdropIcon from '../assets/images/appdrop/icon.svg';
 import parchaIcon from '../assets/images/parcha/icon.svg';
 import receditLight from '../assets/images/recedit/wordmark-light.svg';
 import receditDark from '../assets/images/recedit/wordmark-dark.svg';
+import internshalaLight from '../assets/images/internshala/wordmark-light.svg';
+import internshalaDark from '../assets/images/internshala/wordmark-dark.svg';
 import wifiMirrorIcon from '../assets/images/wifi-mirror/icon.svg';
 
 const BACKTOTRIP_LOGO = [backtotripIcon];
+const INTERNSHALA_WORDMARK = { light: internshalaLight, dark: internshalaDark };
 
 // Content follows the resume on Google Drive (linked as `resume` below).
 export const profileData: ProfileData = {
@@ -84,6 +87,7 @@ export const profileData: ProfileData = {
   experiences: [
     {
       company: "Internshala",
+      wordmark: INTERNSHALA_WORDMARK,
       link: "https://internshala.com/",
       position: "SDE 1",
       duration: "Apr 2026 - Present",
@@ -96,6 +100,7 @@ export const profileData: ProfileData = {
     },
     {
       company: "Internshala",
+      wordmark: INTERNSHALA_WORDMARK,
       link: "https://internshala.com/",
       position: "Associate Software Engineer",
       duration: "Aug 2024 - Apr 2026",
@@ -115,6 +120,7 @@ export const profileData: ProfileData = {
     },
     {
       company: "Internshala",
+      wordmark: INTERNSHALA_WORDMARK,
       link: "https://internshala.com/",
       position: "SDE Intern",
       duration: "Feb 2024 - Aug 2024",

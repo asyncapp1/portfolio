@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Source of public/share-card.jpg, the image shown when the site link is shared.
+     To regenerate it, see "Share card" in DESIGN.md. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=block" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        width: 1200px; height: 630px; padding: 56px 64px; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: space-between;
+        background: #f4f4f4; color: #161616; font-family: 'IBM Plex Sans', sans-serif;
+      }
+      header { display: flex; align-items: center; gap: 44px; }
+      .portrait {
+        width: 232px; height: 232px; flex-shrink: 0; border-radius: 50%;
+        border: 2px solid #e0e0e0; background: #fff; object-fit: cover; object-position: top; padding-top: 10px;
+      }
+      h1 { font-size: 84px; line-height: 1; font-weight: 600; letter-spacing: -1.5px; white-space: nowrap; }
+      .role { margin-top: 18px; font-size: 45px; line-height: 1.15; font-weight: 600; color: #0f62fe; white-space: nowrap; }
+      .sub { margin-top: 12px; font-size: 32px; color: #525252; }
+      .skills { display: flex; align-items: center; gap: 16px; font-size: 32px; }
+      .skills span { padding: 10px 26px; border-radius: 40px; background: #e0e0e0; }
+      .skills .main { background: #0f62fe; color: #fff; font-weight: 600; }
+      .skills .url { margin-left: auto; padding: 0; background: none; color: #525252; font-size: 28px; }
+      ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0; list-style: none; }
+      li { height: 132px; display: grid; place-items: center; border-radius: 20px; }
+      li img { height: 84px; max-width: 176px; }
+      li img.icon { height: 88px; width: 88px; padding: 12px; border-radius: 20px; background: #161616; }
+      li img.icon.light { background: #fff; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="portrait" src="../src/assets/images/logo_first.png" alt="" />
+      <div>
+        <h1>Navneet Prajapati</h1>
+        <p class="role">Mobile Application Developer</p>
+        <p class="sub">SDE 1 at Internshala</p>
+      </div>
+    </header>
+    <div class="skills">
+      <span class="main">Flutter</span><span>Android &amp; iOS</span><span>Python</span><span>Go</span>
+      <span class="url">navneet.asyncapps.com</span>
+    </div>
+    <ul>
+      <li style="background: #ffe49b"><img src="../src/assets/images/backtotrip/wordmark.svg" alt="" /></li>
+      <li style="background: #ffb2fc"><img src="../src/assets/images/recedit/wordmark-light.svg" alt="" /></li>
+      <li style="background: #b2dfff"><img class="icon" src="../src/assets/images/appdrop/icon.svg" alt="" /></li>
+      <li style="background: #b2ffc7"><img class="icon" src="../src/assets/images/wifi-mirror/icon.svg" alt="" /></li>
+      <li style="background: #d9d2ff"><img class="icon light" src="../src/assets/images/parcha/icon.svg" alt="" /></li>
+    </ul>
+  </body>
+</html>

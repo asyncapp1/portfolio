@@ -14,6 +14,8 @@ export interface Experience {
   company: string;
   /** Logo image URLs to try in order; a letter is shown if none load. */
   logo?: string[];
+  /** Full logo that spells out the company name, per theme. Replaces both the logo tile and the written name. */
+  wordmark?: { light: string; dark: string };
   link?: string;
   position: string;
   duration: string;
@@ -25,8 +27,14 @@ export interface Experience {
 
 export interface Project {
   title: string;
+  /** Coloured card in "My work", at the top of the page; leave out to list the project only under Projects. `name` is a shorter title; `wordmark` is a full logo shown instead of it. */
+  card?: { name?: string; color: string; summary: string; wordmark?: string };
   /** Logo image URLs to try in order; a letter is shown if none load. */
   logo?: string[];
+  /** Tile colour behind the logo, for artwork that needs a dark background. */
+  logoBackground?: string;
+  /** Full logo that spells out the name, per theme. Replaces both the logo tile and the written title. */
+  wordmark?: { light: string; dark: string };
   /** Source code or store listing. */
   link?: string;
   duration: string;
@@ -67,7 +75,9 @@ export interface YouTubeChannel {
   topics: string[];
   /** Optional, e.g. "1.2K subscribers". Hidden when empty. */
   subscribers?: string;
-  /** Videos shown as cards. The first one is shown large. */
+  /** Channel logo, shown by the title and on the "Watch more videos" card. */
+  logo: string;
+  /** Videos shown as equal cards in a row that scrolls sideways. */
   videos: YouTubeVideo[];
 }
 
@@ -77,15 +87,6 @@ export interface ProfileData {
   role: string;
   /** Paragraphs for the Summary section. */
   about: string[];
-  /** A product to highlight at the top of the page. */
-  spotlight?: {
-    name: string;
-    /** Logo image URLs to try in order; a letter is shown if none load. */
-    logo?: string[];
-    url: string;
-    storeUrl?: string;
-    text: string;
-  };
   /** Shows "Open to new opportunities" under the name. */
   openToWork: boolean;
   location: string;

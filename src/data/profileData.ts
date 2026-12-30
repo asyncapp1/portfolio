@@ -1,25 +1,28 @@
 import { ProfileData } from './types';
 import backtotripIcon from '../assets/images/backtotrip/icon.svg';
+import backtotripWordmark from '../assets/images/backtotrip/wordmark.svg';
+import asyncappIcon from '../assets/images/asyncapp/icon.svg';
+import appdropIcon from '../assets/images/appdrop/icon.svg';
+import parchaIcon from '../assets/images/parcha/icon.svg';
+import receditLight from '../assets/images/recedit/wordmark-light.svg';
+import receditDark from '../assets/images/recedit/wordmark-dark.svg';
+import internshalaLight from '../assets/images/internshala/wordmark-light.svg';
+import internshalaDark from '../assets/images/internshala/wordmark-dark.svg';
+import wifiMirrorIcon from '../assets/images/wifi-mirror/icon.svg';
 
 const BACKTOTRIP_LOGO = [backtotripIcon];
+const INTERNSHALA_WORDMARK = { light: internshalaLight, dark: internshalaDark };
 
 // Content follows the resume on Google Drive (linked as `resume` below).
 export const profileData: ProfileData = {
   name: "Navneet Prajapati",
-  role: "SDE 1 at Internshala · Full Stack Flutter Developer",
+  role: "SDE 1 at Internshala · Mobile Application Developer",
   about: [
-    "Full Stack Flutter Developer with 3 years of experience (2.5 years full-time) building Android and iOS apps with Riverpod, BLoC and Clean Architecture. At Internshala I built the iOS Flutter app from the ground up and integrated Flutter into the native Android app using Add-to-App.",
-    "I also build my own products. I'm the founder of BackToTrip (backtotrip.com), a SaaS for tour operators, and built it entirely myself: Python backend, Flutter app and web app, and the Next.js website. It's live, with the app on Google Play.",
+    "Mobile application developer with strong Flutter experience: 3 years (2.5 full-time) building Android and iOS apps with Riverpod, BLoC and Clean Architecture. I also have some experience in Python and a little in Go. At Internshala I built the iOS Flutter app from the ground up and integrated Flutter into the native Android app using Add-to-App.",
+    "I also build my own projects. One is BackToTrip (backtotrip.com), a SaaS for tour operators that I built entirely myself: Python backend, Flutter app and web app, and the Next.js website. It's live, with the app on Google Play.",
     "Before Internshala I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India, published apps and a package on pub.dev, and I've made 80+ tech videos on my YouTube channel, AsyncApp.",
   ],
   openToWork: true,
-  spotlight: {
-    name: "BackToTrip",
-    logo: BACKTOTRIP_LOGO,
-    url: "https://www.backtotrip.com/",
-    storeUrl: "https://play.google.com/store/apps/details?id=com.backtotrip.app",
-    text: "SaaS for tour operators: shareable, interactive trip links instead of PDF itineraries. As founder I built all of it myself: Python backend, Flutter app and web app, and the Next.js website.",
-  },
   location: "Gurugram, Haryana",
   phone: "+91 7271088606",
   email: "navneetprajapati26@gmail.com",
@@ -84,23 +87,8 @@ export const profileData: ProfileData = {
 
   experiences: [
     {
-      company: "BackToTrip",
-      logo: BACKTOTRIP_LOGO,
-      link: "https://www.backtotrip.com/",
-      position: "Founder",
-      duration: "Apr 2026 - Present",
-      location: "Gurugram, India",
-      remote: true,
-      description: [
-        "Founded BackToTrip and built the whole product myself: the Python backend, the Flutter mobile and web apps, and the Next.js website.",
-        "SaaS for tour operators that replaces PDF itineraries with shareable, interactive trip links their customers open on any device.",
-        "Role-based access for operator teams and a lead pipeline to track enquiries from first contact to booking.",
-        "Shipped to production: the website is live at backtotrip.com and the app is live on Google Play."
-      ],
-      technologies: "Python, Flutter, Riverpod, Flutter Web, Next.js"
-    },
-    {
       company: "Internshala",
+      wordmark: INTERNSHALA_WORDMARK,
       link: "https://internshala.com/",
       position: "SDE 1",
       duration: "Apr 2026 - Present",
@@ -113,6 +101,7 @@ export const profileData: ProfileData = {
     },
     {
       company: "Internshala",
+      wordmark: INTERNSHALA_WORDMARK,
       link: "https://internshala.com/",
       position: "Associate Software Engineer",
       duration: "Aug 2024 - Apr 2026",
@@ -132,6 +121,7 @@ export const profileData: ProfileData = {
     },
     {
       company: "Internshala",
+      wordmark: INTERNSHALA_WORDMARK,
       link: "https://internshala.com/",
       position: "SDE Intern",
       duration: "Feb 2024 - Aug 2024",
@@ -222,6 +212,7 @@ export const profileData: ProfileData = {
   youtubeChannel: {
     name: "AsyncApp",
     handle: "@asyncapp",
+    logo: asyncappIcon,
     url: "https://www.youtube.com/@asyncapp",
     description:
       "80+ full-length tech videos: Flutter tutorials, state management, app architecture, animations, and connecting Flutter to Go and Node.js backends on AWS and Firebase.",
@@ -229,18 +220,25 @@ export const profileData: ProfileData = {
     subscribers: "",
     // Add videos here. Only the id (or full YouTube link) and title are required.
     // Example: { id: "https://youtu.be/abcDEF12345", title: "Riverpod in 20 minutes", published: "Mar 2025", views: "12K views" },
-    videos: [],
+    // Full-length videos only, newest first.
+    videos: [
+      { id: "1INPqmIJY_c", title: "Flutter DevTools: Debug API Calls, Logs & Reduce App Size | Ep 5", published: "Dec 2026" },
+      { id: "4Ecy0DHLjEI", title: "Flutter DevTools CPU Profiler: Find Slow Code & Fix It with Isolate.run | Ep 4", published: "Dec 2026" },
+      { id: "Dp23ikkhAVA", title: "Flutter Memory Leaks? Find & Fix Them with DevTools Memory Tab | Ep 3", published: "Dec 2026" },
+      { id: "mGjnvEcAZTs", title: "Flutter DevTools Performance View: Find & Fix UI Jank | Ep 2", published: "Nov 2026" },
+    ],
   },
 
   projects: [
     {
       title: "BackToTrip",
+      card: { color: "#ffe49b", summary: "Trip links for tour operators", wordmark: backtotripWordmark },
       logo: BACKTOTRIP_LOGO,
       link: "https://www.backtotrip.com/",
       duration: "Apr 2026 - Present",
       technologies: "Python, Flutter, Riverpod, Flutter Web, Next.js",
       description: [
-        "Founder. I built the whole product myself: Python backend, Flutter app and web app, Next.js website.",
+        "Built the whole product myself: Python backend, Flutter app and web app, Next.js website.",
         "SaaS for tour operators that replaces PDF itineraries with shareable, interactive trip links.",
         "Role-based access for operator teams and a lead pipeline to track enquiries.",
         "Live in production: backtotrip.com and the app on Google Play."
@@ -251,15 +249,53 @@ export const profileData: ProfileData = {
       platform: "Live"
     },
     {
+      title: "RECedit",
+      card: { color: "#ffb2fc", summary: "Record and edit tutorials" },
+      wordmark: { light: receditLight, dark: receditDark },
+      link: "https://github.com/navneetprajapati26/rec-edit",
+      duration: "Dec 2026 - Present",
+      technologies: "Flutter, Riverpod, Swift, MCP, Next.js",
+      description: [
+        "Free, open-source studio for recording your screen, camera and voice, then cutting the take on a timeline.",
+        "Exports tutorials, full-length videos, reels and shorts. Runs on macOS, Android and in the browser."
+      ],
+      liveLink: "https://navneetprajapati26.github.io/rec-edit/",
+      storeLink: "https://github.com/navneetprajapati26/rec-edit",
+      featured: true,
+      platform: "Open source"
+    },
+    {
+      title: "AppDrop",
+      card: { color: "#b2dfff", summary: "Share app builds" },
+      logo: [appdropIcon],
+      logoBackground: "#202124",
+      link: "https://github.com/navneetprajapati26/app-drop",
+      duration: "Apr 2026",
+      technologies: "Next.js, TypeScript, Google Drive API",
+      description: [
+        "Upload iOS IPA and Android APK files and share over-the-air install links, without TestFlight or app stores.",
+        "Builds stay in the user's own Google Drive, with a QR code per build and version history."
+      ],
+      liveLink: "https://www.appdrop.in/",
+      storeLink: "https://github.com/navneetprajapati26/app-drop",
+      featured: true,
+      platform: "Web app"
+    },
+    {
       title: "WiFi Mirror",
-      link: "https://navneetprajapati26.github.io/wifi-mirror/",
+      card: { color: "#b2ffc7", summary: "Local screen sharing" },
+      logo: [wifiMirrorIcon],
+      logoBackground: "#202124",
+      link: "https://github.com/navneetprajapati26/wifi-mirror",
       duration: "Jan 2026",
       technologies: "Flutter, WebRTC",
       description: [
         "Cross-platform screen sharing over local WiFi, with multi-viewer WebRTC streaming and browser-based viewing."
       ],
-      liveLink: "https://navneetprajapati26.github.io/wifi-mirror/",
-      featured: true
+      liveLink: "https://wifimirror.asyncapps.com/",
+      storeLink: "https://play.google.com/store/apps/details?id=com.asyncapps.wifimirror",
+      featured: true,
+      platform: "Play Store"
     },
     {
       title: "Restaurant Management Suite",
@@ -277,6 +313,9 @@ export const profileData: ProfileData = {
     },
     {
       title: "Parcha (Invoice & Inventory System)",
+      card: { name: "Parcha", color: "#d9d2ff", summary: "Invoices and inventory" },
+      logo: [parchaIcon],
+      logoBackground: "#ffffff",
       link: "https://play.google.com/store/apps/details?id=com.asyncapps.parcha.app",
       duration: "12 2024 – 01 2025",
       technologies: "Flutter (Riverpod), SQLite, IndexDB",

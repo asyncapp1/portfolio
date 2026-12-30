@@ -4,8 +4,8 @@ The site follows **IBM's Carbon Design System** (https://carbondesignsystem.com)
 
 ## Rules
 
-1. **Content first, but scannable.** Long lists start short with a "Show more" button: 4 bullets per role, 4 companies, 5 projects. Printing always shows everything.
-2. **One accent colour.** Blue 60 (`#0f62fe`) is only used for links and buttons.
+1. **Content first, but scannable.** Long lists start short with a "Show more" button: the latest company (with all its bullets; 4 per role for earlier ones), 5 projects. Printing always shows everything.
+2. **One accent colour.** Blue 60 (`#0f62fe`) is only used for links and buttons. The one exception is the "My work" cards at the top of the page, where each project has its own pastel colour (`card.color` in profileData.ts), matching asyncapps.com. They keep dark text in both themes and are hidden in print.
 3. **Square buttons, soft surfaces.** Buttons and inputs keep Carbon's square corners. Project cards use 8px corners, the photo 12px, and tags are pills (`radius` in theme.ts).
 4. **Spacing from the scale only.** Use `spacing.s01`–`s12` (2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px). No other values.
 5. **Type from the scale only.** Use the `type.*` tokens; don't set a font size by hand.
@@ -51,3 +51,13 @@ Fonts are IBM Plex Sans (300/400/600) and IBM Plex Mono (400).
 ## Logos
 
 `Logo` shows a company or product logo in a 40px rounded square, or the first letter of the name when there is no logo. The BackToTrip artwork lives in `src/assets/images/backtotrip/`: `wordmark.svg` is the full logo (its lettering follows the text colour, so it works in dark mode) and `icon.svg` is the circle-only icon.
+
+When a project's or company's logo already spells out its name, set `wordmark` (light and dark files) instead of `logo`: the card shows the full logo at a larger size and does not repeat the name. Use `logoBackground` for artwork that only works on a dark tile, such as WiFi Mirror.
+
+## Share card
+
+`public/share-card.jpg` (1200 x 630) is the image shown when the site link is shared on WhatsApp, LinkedIn and similar apps. Its source is `share-card/card.html`. To change it, edit that file, take a 1200 x 630 screenshot of it, and save it as a JPEG under 300 KB. Apps cache the old image, so give the file a new name (and update `public/index.html`) when it needs to refresh quickly.
+
+## SEO
+
+`npm run build` ends with `scripts/prerender.js`, which saves the rendered page into `build/index.html` so crawlers see the full resume without running JavaScript. Titles, descriptions and structured data live in `public/index.html`: when the job title, employer or skills change in `profileData.ts`, change them there and on the share card too.

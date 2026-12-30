@@ -11,6 +11,7 @@ export type EntryVariant = 'plain' | 'timeline' | 'tile';
 
 export const EntryList = styled.ol<{ $variant?: EntryVariant }>`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: ${p => (p.$variant === 'tile' ? spacing.s05 : spacing.s08)};
 
   ${p =>
@@ -115,6 +116,9 @@ const Sub = styled.p`
   ${type.body01}
   color: ${colors.textSecondary};
   margin-top: ${spacing.s01};
+
+  /* Tall enough to tap. */
+  a { display: inline-block; padding: ${spacing.s01} 0; }
 `;
 
 const Bullets = styled.ul`

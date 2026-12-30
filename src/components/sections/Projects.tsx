@@ -7,6 +7,7 @@ import { Project } from '../../data/types';
 import { formatDates, displayUrl } from '../../utils/text';
 import Section from '../common/Section';
 import Logo from '../common/Logo';
+import Wordmark from '../common/Wordmark';
 import Icon from '../common/Icon';
 import { BulletList, StackTags } from '../common/Entry';
 import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
@@ -66,6 +67,8 @@ const Head = styled.div`
   h3 {
     ${type.heading02}
     color: ${colors.textPrimary};
+
+    img { margin-bottom: ${spacing.s03}; }
   }
 `;
 
@@ -115,7 +118,11 @@ const Body = styled.div`
   margin-bottom: ${spacing.s02};
 `;
 
-const linkLabel = (url: string) => (/play\.google\.com/.test(url) ? 'Google Play' : displayUrl(url));
+const linkLabel = (url: string) => {
+  if (/play\.google\.com/.test(url)) return 'Google Play';
+  if (/\/\/github\.com/.test(url)) return 'GitHub';
+  return displayUrl(url);
+};
 
 /** The project's links without duplicates: main link first, then the store page. */
 const links = (p: Project) =>
@@ -129,9 +136,15 @@ const ProjectCard: React.FC<{ project: Project; wide: boolean; collapsed: boolea
   return (
     <Card $wide={wide} data-collapsed={collapsed}>
       <Head>
-        <Logo name={p.title} sources={p.logo} size={wide ? 44 : 36} />
+        {!p.wordmark && <Logo name={p.title} sources={p.logo} size={wide ? 44 : 36} background={p.logoBackground} />}
         <div>
-          <h3>{p.title}</h3>
+          <h3>
+            {p.wordmark ? (
+              <Wordmark name={p.title} sources={p.wordmark} height={56} />
+            ) : (
+              p.title
+            )}
+          </h3>
           <Meta>
             <time>{formatDates(p.duration)}</time>
             {isLive && <Badge>Live</Badge>}

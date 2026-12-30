@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import App from './App';
 import { profileData } from './data/profileData';
 import { splitTech, formatDates } from './utils/text';
@@ -18,9 +18,20 @@ beforeAll(() => {
 test('renders the name and every section', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: profileData.name })).toBeInTheDocument();
-  ['summary', 'experience', 'projects', 'youtube', 'skills', 'education'].forEach(id => {
+  ['work', 'summary', 'experience', 'projects', 'youtube', 'skills', 'education'].forEach(id => {
     expect(document.getElementById(id)).toBeInTheDocument();
   });
+});
+
+test('shows each project with a card above the summary', () => {
+  render(<App />);
+  const work = document.getElementById('work')!;
+  expect(document.getElementById('summary')!.compareDocumentPosition(work) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+  const cards = profileData.projects.filter(p => p.card);
+  expect(within(work).getAllByRole('link')).toHaveLength(cards.length);
+  cards.forEach(p =>
+    expect(within(work).getByRole('heading', { name: p.card?.name || p.title })).toBeInTheDocument()
+  );
 });
 
 test('splitTech keeps commas inside parentheses together', () => {

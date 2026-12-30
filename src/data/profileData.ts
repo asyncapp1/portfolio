@@ -16,9 +16,9 @@ const INTERNSHALA_WORDMARK = { light: internshalaLight, dark: internshalaDark };
 // Content follows the resume on Google Drive (linked as `resume` below).
 export const profileData: ProfileData = {
   name: "Navneet Prajapati",
-  role: "SDE 1 at Internshala · Full Stack Flutter Developer",
+  role: "SDE 1 at Internshala · Mobile Application Developer",
   about: [
-    "Full Stack Flutter Developer with 3 years of experience (2.5 years full-time) building Android and iOS apps with Riverpod, BLoC and Clean Architecture. At Internshala I built the iOS Flutter app from the ground up and integrated Flutter into the native Android app using Add-to-App.",
+    "Mobile application developer with strong Flutter experience: 3 years (2.5 full-time) building Android and iOS apps with Riverpod, BLoC and Clean Architecture. I also have some experience in Python and a little in Go. At Internshala I built the iOS Flutter app from the ground up and integrated Flutter into the native Android app using Add-to-App.",
     "I also build my own projects. One is BackToTrip (backtotrip.com), a SaaS for tour operators that I built entirely myself: Python backend, Flutter app and web app, and the Next.js website. It's live, with the app on Google Play.",
     "Before Internshala I built Flutter apps and Go and Node.js backends for startups in the Netherlands, Canada and India, published apps and a package on pub.dev, and I've made 80+ tech videos on my YouTube channel, AsyncApp.",
   ],

@@ -218,12 +218,12 @@ export const profileData: ProfileData = {
     subscribers: "",
     // Add videos here. Only the id (or full YouTube link) and title are required.
     // Example: { id: "https://youtu.be/abcDEF12345", title: "Riverpod in 20 minutes", published: "Mar 2025", views: "12K views" },
-    // Newest first: the first one is shown large.
+    // Full-length videos only, newest first: the first one is shown large.
     videos: [
-      { id: "d3FNoZPDX3Q", title: "Flutter में Widget से Pixels तक | Rendering Pipeline Explained", published: "Dec 2026" },
       { id: "1INPqmIJY_c", title: "Flutter DevTools: Debug API Calls, Logs & Reduce App Size | Ep 5", published: "Dec 2026" },
       { id: "4Ecy0DHLjEI", title: "Flutter DevTools CPU Profiler: Find Slow Code & Fix It with Isolate.run | Ep 4", published: "Dec 2026" },
       { id: "Dp23ikkhAVA", title: "Flutter Memory Leaks? Find & Fix Them with DevTools Memory Tab | Ep 3", published: "Dec 2026" },
+      { id: "mGjnvEcAZTs", title: "Flutter DevTools Performance View: Find & Fix UI Jank | Ep 2", published: "Nov 2026" },
     ],
   },
 

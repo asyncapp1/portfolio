@@ -1,9 +1,10 @@
-import React from 'react';
-import styled, { css } from 'styled-components';
+import React, { useRef, useState } from 'react';
+import styled from 'styled-components';
 import { FaPlay } from 'react-icons/fa6';
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { colors, fonts, type, spacing, radius, media, motion } from '../../styles/theme';
 import { profileData } from '../../data/profileData';
-import { YouTubeVideo } from '../../data/types';
+import { YouTubeChannel, YouTubeVideo } from '../../data/types';
 import { formatDates, displayUrl } from '../../utils/text';
 import Section from '../common/Section';
 import Icon from '../common/Icon';
@@ -18,17 +19,55 @@ export const videoId = (idOrUrl: string): string => {
 /** The YouTube role in the experience list; shown here instead of under Experience. */
 export const isYouTubeRole = (link?: string) => !!link && /youtube\.com/.test(link);
 
-/** Latest video large on top, the rest as cards below it. */
-const Videos = styled.ul`
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: ${spacing.s06} ${spacing.s05};
+const ChannelTitle = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: ${spacing.s03};
+
+  img { width: 36px; height: 36px; flex-shrink: 0; }
+`;
+
+const RowHead = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-top: ${spacing.s06};
-  padding-top: ${spacing.s06};
+  padding-top: ${spacing.s05};
   border-top: 1px solid ${colors.borderSubtle};
 
-  ${media.belowMd} { grid-template-columns: minmax(0, 1fr); }
-  ${media.print} { display: block; margin-top: 6pt; padding-top: 6pt; }
+  h4 { ${type.headingCompact01} color: ${colors.textPrimary}; }
+  div { display: flex; gap: ${spacing.s02}; }
+`;
+
+const ArrowButton = styled.button`
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: ${colors.textPrimary};
+  transition: background-color ${motion.fast};
+
+  &:hover:not(:disabled) { background: ${colors.borderSubtle}; }
+  &:disabled { opacity: 0.3; cursor: default; }
+`;
+
+/** Equal cards in one row that scrolls left and right. */
+const Videos = styled.ul`
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 264px;
+  gap: ${spacing.s05};
+  margin-top: ${spacing.s04};
+  padding-bottom: ${spacing.s04};
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+
+  li { scroll-snap-align: start; }
+
+  ${media.belowMd} { grid-auto-columns: 240px; }
+  ${media.print} { display: block; }
 `;
 
 const Thumb = styled.div`
@@ -55,20 +94,19 @@ const Thumb = styled.div`
   ${media.print} { display: none; }
 `;
 
-const VideoCard = styled.li<{ $latest: boolean }>`
-  a {
-    display: grid;
-    gap: ${spacing.s04};
-    text-decoration: none;
-  }
+const VideoLink = styled.a`
+  display: grid;
+  gap: ${spacing.s04};
+  /* Keeps the focus ring inside the scrolling row. */
+  outline-offset: -2px;
+  text-decoration: none;
 
   strong {
     display: block;
     ${type.headingCompact01}
     color: ${colors.textPrimary};
-    transition: color ${motion.fast};
   }
-  a:hover strong { color: ${colors.linkPrimary}; text-decoration: underline; }
+  &:hover strong { color: ${colors.linkPrimary}; text-decoration: underline; }
 
   small {
     display: block;
@@ -78,26 +116,45 @@ const VideoCard = styled.li<{ $latest: boolean }>`
     color: ${colors.textHelper};
   }
 
-  ${p =>
-    p.$latest &&
-    css`
-      grid-column: 1 / -1;
-
-      a { grid-template-columns: 1.25fr 1fr; gap: ${spacing.s06}; align-items: center; }
-      strong { ${type.heading03} font-weight: 600; }
-
-      ${media.belowMd} { a { grid-template-columns: minmax(0, 1fr); gap: ${spacing.s04}; } }
-    `}
-
-  ${media.print} { a { display: block; padding: 2pt 0; } }
+  ${media.print} { display: block; padding: 2pt 0; }
 `;
 
-const VideoItem: React.FC<{ video: YouTubeVideo; latest: boolean }> = ({ video, latest }) => {
+/** Last card in the row. Dark in both themes so the pastel logo stands out. */
+const MoreCard = styled.a`
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: ${spacing.s02};
+  padding: ${spacing.s05};
+  border-radius: ${radius.tile};
+  background: #161616;
+  color: #ffffff !important;
+  text-align: center;
+  text-decoration: none !important;
+  outline-offset: -2px;
+
+  img { width: 72px; height: 72px; margin-bottom: ${spacing.s03}; }
+  strong { ${type.heading02} }
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: ${spacing.s02};
+    ${type.body01}
+    color: #c6c6c6;
+  }
+  &:hover strong { text-decoration: underline; }
+
+  ${media.print} { display: none; }
+`;
+
+const VideoItem: React.FC<{ video: YouTubeVideo }> = ({ video }) => {
   const id = videoId(video.id);
-  const meta = [latest && 'Latest video', video.published, video.views].filter(Boolean).join(' · ');
+  const meta = [video.published, video.views].filter(Boolean).join(' · ');
   return (
-    <VideoCard $latest={latest}>
-      <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">
+    <li>
+      <VideoLink href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">
         <Thumb>
           <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
           <Icon icon={FaPlay} size={12} />
@@ -106,8 +163,54 @@ const VideoItem: React.FC<{ video: YouTubeVideo; latest: boolean }> = ({ video, 
           <strong>{video.title}</strong>
           {meta && <small>{meta}</small>}
         </div>
-      </a>
-    </VideoCard>
+      </VideoLink>
+    </li>
+  );
+};
+
+const VideoCarousel: React.FC<{ channel: YouTubeChannel }> = ({ channel }) => {
+  const row = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const updateEdge = () => {
+    const el = row.current;
+    if (el) setEdge({ start: el.scrollLeft < 2, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 2 });
+  };
+  const scroll = (direction: 1 | -1) => {
+    const el = row.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <>
+      <RowHead>
+        <h4>Latest videos</h4>
+        <div className="no-print">
+          <ArrowButton type="button" onClick={() => scroll(-1)} disabled={edge.start} aria-label="Scroll videos left">
+            <Icon icon={FiChevronLeft} size={20} />
+          </ArrowButton>
+          <ArrowButton type="button" onClick={() => scroll(1)} disabled={edge.end} aria-label="Scroll videos right">
+            <Icon icon={FiChevronRight} size={20} />
+          </ArrowButton>
+        </div>
+      </RowHead>
+      <Videos ref={row} onScroll={updateEdge} aria-label="Latest videos">
+        {channel.videos.map(v => (
+          <VideoItem key={v.id} video={v} />
+        ))}
+        <li>
+          <MoreCard href={`${channel.url}/videos`} target="_blank" rel="noopener noreferrer">
+            <img src={channel.logo} alt="" />
+            <strong>Watch more videos</strong>
+            <span>
+              {channel.name} on YouTube <Icon icon={FiArrowUpRight} size={14} />
+            </span>
+          </MoreCard>
+        </li>
+      </Videos>
+    </>
   );
 };
 
@@ -121,9 +224,12 @@ const YouTube: React.FC = () => {
         <Entry
           variant="tile"
           title={
-            <a href={ch.url} target="_blank" rel="noopener noreferrer">
-              {ch.name}, {role?.position ?? 'Creator'}
-            </a>
+            <ChannelTitle href={ch.url} target="_blank" rel="noopener noreferrer">
+              <img src={ch.logo} alt="" />
+              <span>
+                {ch.name}, {role?.position ?? 'Creator'}
+              </span>
+            </ChannelTitle>
           }
           dates={role ? formatDates(role.duration) : undefined}
           subtitle={
@@ -137,13 +243,7 @@ const YouTube: React.FC = () => {
           bullets={role?.description ?? [ch.description]}
           stack={ch.topics.join(', ')}
         >
-          {ch.videos.length > 0 && (
-            <Videos aria-label="Selected videos">
-              {ch.videos.map((v, i) => (
-                <VideoItem key={v.id} video={v} latest={i === 0} />
-              ))}
-            </Videos>
-          )}
+          {ch.videos.length > 0 && <VideoCarousel channel={ch} />}
         </Entry>
       </EntryList>
     </Section>

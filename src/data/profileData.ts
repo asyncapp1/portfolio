@@ -1,6 +1,7 @@
 import { ProfileData } from './types';
 import backtotripIcon from '../assets/images/backtotrip/icon.svg';
 import backtotripWordmark from '../assets/images/backtotrip/wordmark.svg';
+import asyncappIcon from '../assets/images/asyncapp/icon.svg';
 import appdropIcon from '../assets/images/appdrop/icon.svg';
 import parchaIcon from '../assets/images/parcha/icon.svg';
 import receditLight from '../assets/images/recedit/wordmark-light.svg';
@@ -211,6 +212,7 @@ export const profileData: ProfileData = {
   youtubeChannel: {
     name: "AsyncApp",
     handle: "@asyncapp",
+    logo: asyncappIcon,
     url: "https://www.youtube.com/@asyncapp",
     description:
       "80+ full-length tech videos: Flutter tutorials, state management, app architecture, animations, and connecting Flutter to Go and Node.js backends on AWS and Firebase.",
@@ -218,7 +220,7 @@ export const profileData: ProfileData = {
     subscribers: "",
     // Add videos here. Only the id (or full YouTube link) and title are required.
     // Example: { id: "https://youtu.be/abcDEF12345", title: "Riverpod in 20 minutes", published: "Mar 2025", views: "12K views" },
-    // Full-length videos only, newest first: the first one is shown large.
+    // Full-length videos only, newest first.
     videos: [
       { id: "1INPqmIJY_c", title: "Flutter DevTools: Debug API Calls, Logs & Reduce App Size | Ep 5", published: "Dec 2026" },
       { id: "4Ecy0DHLjEI", title: "Flutter DevTools CPU Profiler: Find Slow Code & Fix It with Isolate.run | Ep 4", published: "Dec 2026" },

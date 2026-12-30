@@ -75,7 +75,9 @@ export interface YouTubeChannel {
   topics: string[];
   /** Optional, e.g. "1.2K subscribers". Hidden when empty. */
   subscribers?: string;
-  /** Videos shown as cards. The first one is shown large. */
+  /** Channel logo, shown by the title and on the "Watch more videos" card. */
+  logo: string;
+  /** Videos shown as equal cards in a row that scrolls sideways. */
   videos: YouTubeVideo[];
 }
 

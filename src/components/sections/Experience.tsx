@@ -12,7 +12,7 @@ import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
 import { isYouTubeRole } from './YouTube';
 
 /** Companies shown before "Show earlier roles". */
-const VISIBLE_COMPANIES = 4;
+const VISIBLE_COMPANIES = 3;
 /** Bullets shown per role before "Show more". */
 const VISIBLE_BULLETS = 4;
 

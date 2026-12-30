@@ -4,7 +4,7 @@ The site follows **IBM's Carbon Design System** (https://carbondesignsystem.com)
 
 ## Rules
 
-1. **Content first, but scannable.** Long lists start short with a "Show more" button: 4 bullets per role, 4 companies, 5 projects. Printing always shows everything.
+1. **Content first, but scannable.** Long lists start short with a "Show more" button: 4 bullets per role, 3 companies, 5 projects. Printing always shows everything.
 2. **One accent colour.** Blue 60 (`#0f62fe`) is only used for links and buttons. The one exception is the "My work" cards at the top of the page, where each project has its own pastel colour (`card.color` in profileData.ts), matching asyncapps.com. They keep dark text in both themes and are hidden in print.
 3. **Square buttons, soft surfaces.** Buttons and inputs keep Carbon's square corners. Project cards use 8px corners, the photo 12px, and tags are pills (`radius` in theme.ts).
 4. **Spacing from the scale only.** Use `spacing.s01`–`s12` (2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px). No other values.

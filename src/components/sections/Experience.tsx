@@ -11,8 +11,8 @@ import { BulletList, StackTags } from '../common/Entry';
 import ShowMore, { collapsedOnScreen } from '../common/ShowMore';
 import { isYouTubeRole } from './YouTube';
 
-/** Companies shown before "Show earlier roles". */
-const VISIBLE_COMPANIES = 3;
+/** Companies shown in full, before "Show earlier companies". */
+const VISIBLE_COMPANIES = 1;
 /** Bullets shown per role before "Show more". */
 const VISIBLE_BULLETS = 4;
 
@@ -221,7 +221,7 @@ const Experience: React.FC = () => {
                           </h4>
                           <Span>{formatDates(r.duration)}</Span>
                         </RoleHead>
-                        <BulletList bullets={r.description} limit={VISIBLE_BULLETS} />
+                        <BulletList bullets={r.description} limit={gi < VISIBLE_COMPANIES ? undefined : VISIBLE_BULLETS} />
                         <StackTags stack={r.technologies} />
                       </Role>
                     );
